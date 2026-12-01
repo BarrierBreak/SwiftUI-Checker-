@@ -34,7 +34,14 @@ struct NonFocusableNotificationsToggle: UIViewRepresentable {
     @Binding var isOn: Bool
     /// Source line of the call site, written into the UISwitch's own identifier — the
     /// `.srcLine()` modifier does not reach the UIKit view inside a representable.
-    var line: Int = #line
+    let line: Int
+
+    /// `#line` as an init default expands at the call site; as a property default it would
+    /// be this declaration's line.
+    init(isOn: Binding<Bool>, line: Int = #line) {
+        _isOn = isOn
+        self.line = line
+    }
 
     func makeUIView(context: Context) -> UISwitch {
         let toggle = NonFocusableSwitch()
