@@ -1500,16 +1500,28 @@
       "file": "AccessibleKeyboardFail.swift",
       "elements": [
         {
-          "line": 32,
+          "line": 79,
           "kind": "KeyboardInaccessibleChip",
           "label": "Add to favorites",
           "ordinal": 0
         },
         {
-          "line": 33,
+          "line": 80,
           "kind": "KeyboardInaccessibleChip",
           "label": "Enable notifications",
           "ordinal": 1
+        },
+        {
+          "line": 84,
+          "kind": "Text",
+          "label": "Notifications",
+          "ordinal": 0
+        },
+        {
+          "line": 86,
+          "kind": "NonFocusableNotificationsToggle",
+          "label": "",
+          "ordinal": 0
         }
       ]
     },
@@ -6219,6 +6231,32 @@
           "line": 11,
           "kind": "Text",
           "label": "",
+          "ordinal": 0
+        }
+      ]
+    },
+    {
+      "type": "NonFocusableNotificationsToggle",
+      "file": "AccessibleKeyboardFail.swift",
+      "elements": [
+        {
+          "line": 47,
+          "kind": "NonFocusableSwitch",
+          "label": "Notifications",
+          "property": "toggle",
+          "ordinal": 0
+        }
+      ]
+    },
+    {
+      "type": "SceneDelegate",
+      "file": "SceneDelegate.swift",
+      "elements": [
+        {
+          "line": 50,
+          "kind": "AccessibilityFloatingButton",
+          "label": "",
+          "property": "button",
           "ordinal": 0
         }
       ]
