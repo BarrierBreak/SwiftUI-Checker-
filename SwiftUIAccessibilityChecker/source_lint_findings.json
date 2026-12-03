@@ -5264,7 +5264,7 @@
     "severity": "PASS",
     "file": "LiveRegion/AccessibleLiveRegionFail.swift",
     "basename": "AccessibleLiveRegionFail.swift",
-    "line": 18,
+    "line": 73,
     "element": "",
     "hasRealAction": false,
     "detail": "text uses a Dynamic Type text style, so it grows with the reader's text size"
@@ -5274,7 +5274,7 @@
     "severity": "PASS",
     "file": "LiveRegion/AccessibleLiveRegionFail.swift",
     "basename": "AccessibleLiveRegionFail.swift",
-    "line": 18,
+    "line": 73,
     "element": "",
     "hasRealAction": false,
     "detail": "text is free to grow to the size it needs, so it is not cut off"
@@ -5284,7 +5284,27 @@
     "severity": "PASS",
     "file": "LiveRegion/AccessibleLiveRegionFail.swift",
     "basename": "AccessibleLiveRegionFail.swift",
-    "line": 18,
+    "line": 73,
+    "element": "",
+    "hasRealAction": false,
+    "detail": "text is free to grow to the size it needs, so it is not cut off"
+  },
+  {
+    "check": "SWIFTUI_LIVE_REGION",
+    "severity": "PASS",
+    "file": "LiveRegion/AccessibleLiveRegionFail.swift",
+    "basename": "AccessibleLiveRegionFail.swift",
+    "line": 73,
+    "element": "Upload failed",
+    "hasRealAction": false,
+    "detail": "status message carries .updatesFrequently, so VoiceOver announces it without focus"
+  },
+  {
+    "check": "SWIFTUI_TEXT_NOT_CLIPPED",
+    "severity": "PASS",
+    "file": "LiveRegion/AccessibleLiveRegionFail.swift",
+    "basename": "AccessibleLiveRegionFail.swift",
+    "line": 77,
     "element": "",
     "hasRealAction": false,
     "detail": "text is free to grow to the size it needs, so it is not cut off"
@@ -5294,17 +5314,47 @@
     "severity": "FAIL",
     "file": "LiveRegion/AccessibleLiveRegionFail.swift",
     "basename": "AccessibleLiveRegionFail.swift",
-    "line": 18,
-    "element": "Upload failed",
+    "line": 77,
+    "element": "Changes saved",
     "hasRealAction": false,
     "detail": "status message has no .updatesFrequently trait and nothing posts an announcement, so VoiceOver does not speak it unless focus moves to it"
   },
   {
+    "check": "SWIFTUI_SCALABLE_FONT",
+    "severity": "PASS",
+    "file": "LiveRegion/AccessibleLiveRegionFail.swift",
+    "basename": "AccessibleLiveRegionFail.swift",
+    "line": 90,
+    "element": "",
+    "hasRealAction": false,
+    "detail": "text uses a Dynamic Type text style, so it grows with the reader's text size"
+  },
+  {
     "check": "SWIFTUI_TEXT_NOT_CLIPPED",
     "severity": "PASS",
     "file": "LiveRegion/AccessibleLiveRegionFail.swift",
     "basename": "AccessibleLiveRegionFail.swift",
-    "line": 21,
+    "line": 90,
+    "element": "",
+    "hasRealAction": false,
+    "detail": "text is free to grow to the size it needs, so it is not cut off"
+  },
+  {
+    "check": "SWIFTUI_SCALABLE_FONT",
+    "severity": "PASS",
+    "file": "LiveRegion/AccessibleLiveRegionFail.swift",
+    "basename": "AccessibleLiveRegionFail.swift",
+    "line": 97,
+    "element": "",
+    "hasRealAction": false,
+    "detail": "text uses a Dynamic Type text style, so it grows with the reader's text size"
+  },
+  {
+    "check": "SWIFTUI_TEXT_NOT_CLIPPED",
+    "severity": "PASS",
+    "file": "LiveRegion/AccessibleLiveRegionFail.swift",
+    "basename": "AccessibleLiveRegionFail.swift",
+    "line": 97,
     "element": "",
     "hasRealAction": false,
     "detail": "text is free to grow to the size it needs, so it is not cut off"
@@ -5314,8 +5364,8 @@
     "severity": "FAIL",
     "file": "LiveRegion/AccessibleLiveRegionFail.swift",
     "basename": "AccessibleLiveRegionFail.swift",
-    "line": 21,
-    "element": "Changes saved",
+    "line": 97,
+    "element": "Last updated: never",
     "hasRealAction": false,
     "detail": "status message has no .updatesFrequently trait and nothing posts an announcement, so VoiceOver does not speak it unless focus moves to it"
   },
@@ -5324,7 +5374,7 @@
     "severity": "PASS",
     "file": "LiveRegion/AccessibleLiveRegionFail.swift",
     "basename": "AccessibleLiveRegionFail.swift",
-    "line": 25,
+    "line": 116,
     "element": "LiveRegionFail",
     "hasRealAction": false,
     "detail": "the screen declares a title with .navigationTitle"

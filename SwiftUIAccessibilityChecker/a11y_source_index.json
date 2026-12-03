@@ -1908,22 +1908,46 @@
       "file": "AccessibleLiveRegionFail.swift",
       "elements": [
         {
-          "line": 14,
+          "line": 67,
           "kind": "Text",
           "label": "Account overview",
           "ordinal": 0
         },
         {
-          "line": 17,
+          "line": 71,
           "kind": "Text",
           "label": "Upload failed",
           "ordinal": 1
         },
         {
-          "line": 20,
+          "line": 76,
           "kind": "Text",
           "label": "Changes saved",
           "ordinal": 2
+        },
+        {
+          "line": 80,
+          "kind": "Text",
+          "label": "",
+          "ordinal": 3
+        },
+        {
+          "line": 93,
+          "kind": "Text",
+          "label": "",
+          "ordinal": 4
+        },
+        {
+          "line": 99,
+          "kind": "Button",
+          "label": "Retry upload",
+          "ordinal": 0
+        },
+        {
+          "line": 107,
+          "kind": "Button",
+          "label": "Sync now",
+          "ordinal": 1
         }
       ]
     },

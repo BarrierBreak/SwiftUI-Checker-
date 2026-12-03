@@ -642,7 +642,7 @@ final class A11yDemoScanTests: XCTestCase {
     }
     func testAccessibleLiveRegionFail() throws {
         expectRows(try rowCounts("AccessibleLiveRegionFail", family: "liveRegion"),
-                   [(Title.liveRegionFail, "Fail", 2)])
+                   [(Title.liveRegionPass, "Pass", 1), (Title.liveRegionFail, "Fail", 2)])
     }
 
     // MARK: - Batch 4: map text alternative, adjustable value, error suggestion
