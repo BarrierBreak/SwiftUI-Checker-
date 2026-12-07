@@ -17,7 +17,7 @@ final class SceneDelegate: NSObject, UIWindowSceneDelegate {
 
     /// A11yInspect API key. A --a11y-api-key=<key> launch argument or the A11Y_API_KEY
     /// environment variable overrides it (handy for CI).
-    static let apiKey = "ak_akZga9OES04sz88NMW7V61ForR6g7IyLHpUvBWhHYDs"
+    static let apiKey = "ak_KLt1q1zqoiRc2KvqN84jjrwtjaM0Ysaa4qn7ZmhSt6M"
 
     var window: UIWindow?
     private var floatingButton: AccessibilityFloatingButton?
