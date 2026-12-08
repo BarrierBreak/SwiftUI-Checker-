@@ -628,8 +628,10 @@ final class A11yDemoScanTests: XCTestCase {
                    [(Title.loadingContrastPass, "Pass", 1), (Title.loadingFail, "Fail", 1)])
     }
     func testAccessibleLoadingContrastFail() throws {
+        // Eight cases, LOAD-CONTRAST-FAIL-01…08, each one Fail (BB40064): spinner, progress bar
+        // on a track, linear bar, refresh spinner, spinner in a button, ring, dots, skeleton.
         expectRows(try rowCounts("AccessibleLoadingContrastFail", family: "nonTextContrast"),
-                   [(Title.loadingFail, "Fail", 2)])
+                   [(Title.loadingFail, "Fail", 8)])
     }
 
     func testAccessibleLiveRegionPass() throws {
