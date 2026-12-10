@@ -6,10 +6,6 @@
 	objectVersion = 77;
 	objects = {
 
-/* Begin PBXBuildFile section */
-		BB2000000000000000000002 /* A11yInspectTestCases in Frameworks */ = {isa = PBXBuildFile; productRef = DD2000000000000000000002 /* A11yInspectTestCases */; };
-/* End PBXBuildFile section */
-
 /* Begin PBXContainerItemProxy section */
 		EC6744B4301B6C640080BF16 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -79,7 +75,6 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				BB2000000000000000000002 /* A11yInspectTestCases in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -130,19 +125,18 @@
 				EC6744A2301B6C620080BF16 /* Sources */,
 				EC6744A3301B6C620080BF16 /* Frameworks */,
 				EC6744A4301B6C620080BF16 /* Resources */,
+				6A1BBA5130CAC34300511946 /* A11yInspect: Source Index and Lint */,
 				EC6744F2301B728E0080BF16 /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
 			dependencies = (
-				BBA11Y00000000000000PD02 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				EC6744A8301B6C620080BF16 /* SwiftUIAccessibilityChecker */,
 			);
 			name = SwiftUIAccessibilityChecker;
 			packageProductDependencies = (
-				DD2000000000000000000002 /* A11yInspectTestCases */,
 			);
 			productName = SwiftUIAccessibilityChecker;
 			productReference = EC6744A6301B6C620080BF16 /* SwiftUIAccessibilityChecker.app */;
@@ -224,7 +218,6 @@
 			mainGroup = EC67449D301B6C620080BF16;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				DD2000000000000000000001 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = EC6744A7301B6C620080BF16 /* Products */;
@@ -262,6 +255,28 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		6A1BBA5130CAC34300511946 /* A11yInspect: Source Index and Lint */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "A11yInspect: Source Index and Lint";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"$SRCROOT/Scripts/A11yInspect/run_source_lint.sh\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		EC6744A2301B6C620080BF16 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -287,10 +302,6 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		BBA11Y00000000000000PD02 /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			productRef = BBA11Y00000000000000PD01 /* A11yInspectSourceIndex */;
-		};
 		EC6744B5301B6C640080BF16 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
 			target = EC6744A5301B6C620080BF16 /* SwiftUIAccessibilityChecker */;
@@ -434,7 +445,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = EJ5R49N3EY;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -467,7 +478,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = EJ5R49N3EY;
 				ENABLE_PREVIEWS = YES;
-				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -615,30 +626,6 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
-
-/* Begin XCRemoteSwiftPackageReference section */
-		DD2000000000000000000001 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/BarrierBreak/A11yInspect-iOS-SPM";
-			requirement = {
-				kind = upToNextMinorVersion;
-				minimumVersion = 1.3.2;
-			};
-		};
-/* End XCRemoteSwiftPackageReference section */
-
-/* Begin XCSwiftPackageProductDependency section */
-		BBA11Y00000000000000PD01 /* A11yInspectSourceIndex */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = DD2000000000000000000001 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
-			productName = "plugin:A11yInspectSourceIndex";
-		};
-		DD2000000000000000000002 /* A11yInspectTestCases */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = DD2000000000000000000001 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
-			productName = A11yInspectTestCases;
-		};
-/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = EC67449E301B6C620080BF16 /* Project object */;
 }
