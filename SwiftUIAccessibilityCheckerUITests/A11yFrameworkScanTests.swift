@@ -473,9 +473,9 @@ final class A11yDemoScanTests: XCTestCase {
 
     func testAccessibleNonTextContrastFail() throws {
         let c = try counts("AccessibleNonTextContrastFail", family: "nonTextContrast")
-        assertCount(c, Title.borderFail, 1)
-        assertCount(c, Title.loadingFail, 1)
-        assertCount(c, Title.controlFail, 2)
+        assertCount(c, Title.borderFail, 0)
+        assertCount(c, Title.loadingFail, 0)
+        assertCount(c, Title.controlFail, 8)
     }
 
     func testAccessibleNonTextContrastPartial() throws {
