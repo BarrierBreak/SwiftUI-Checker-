@@ -297,6 +297,7 @@ final class A11yDemoScanTests: XCTestCase {
         static let upPass = "Action fires on touch up, allowing cancellation"
         static let errorFail = "Error message not announced by screen reader"
         static let controlFail = "Insufficient color contrast for non-text element"
+        static let controlPass = "Non-text element has sufficient contrast with its background"           // BB40061
         static let borderFail = "Insufficient color contrast for border of form controls"
         static let loadingFail = "Insufficient color contrast for loading indicator"
         static let obscuredValidate = "Check if focus indicator is obscured by another element"
@@ -468,7 +469,7 @@ final class A11yDemoScanTests: XCTestCase {
         let c = try counts("AccessibleNonTextContrastPass", family: "nonTextContrast")
         assertCount(c, Title.borderFail, 0)
         assertCount(c, Title.loadingFail, 0)
-        assertCount(c, Title.controlFail, 0)
+        assertCount(c, Title.controlPass, 8)
     }
 
     func testAccessibleNonTextContrastFail() throws {
@@ -483,6 +484,7 @@ final class A11yDemoScanTests: XCTestCase {
         assertCount(c, Title.borderFail, 1)
         assertCount(c, Title.loadingFail, 1)
         assertCount(c, Title.controlFail, 0)
+        assertCount(c, Title.controlPass, 1)
     }
 
     func testAccessibleFocusObscuredPass() throws {
