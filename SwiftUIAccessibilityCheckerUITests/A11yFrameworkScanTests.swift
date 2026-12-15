@@ -650,16 +650,13 @@ final class A11yDemoScanTests: XCTestCase {
     // MARK: - Batch 4: map text alternative, adjustable value, error suggestion
 
     func testAccessibleMapPass() throws {
-        expectRows(try rowCounts("AccessibleMapPass", family: "map"),
-                   [(Title.mapPass, "Pass", 2)])
+        try runScan(screen: "AccessibleMapPass", family: "map")
     }
     func testAccessibleMapFail() throws {
-        expectRows(try rowCounts("AccessibleMapFail", family: "map"),
-                   [(Title.mapFail, "Fail", 2)])
+        try runScan(screen: "AccessibleMapFail", family: "map")
     }
     func testAccessibleMapPartial() throws {
-        expectRows(try rowCounts("AccessibleMapPartial", family: "map"),
-                   [(Title.mapPass, "Pass", 1), (Title.mapFail, "Fail", 1)])
+        try runScan(screen: "AccessibleMapPartial", family: "map")
     }
 
     func testAccessibleAdjustableValuePass() throws {

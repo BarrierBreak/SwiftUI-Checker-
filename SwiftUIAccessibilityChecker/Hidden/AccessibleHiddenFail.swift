@@ -1,78 +1,89 @@
 import SwiftUI
 
-/// HIDDEN FROM SCREEN READER — Fail tier.
-///
-/// Every control here is on screen and works by touch, and none of them can be reached with
-/// VoiceOver, because `.accessibilityHidden(true)` removes a view from the accessibility
-/// tree entirely. Each is reported as BB40046 "Interactive controls hidden from screen
-/// reader user".
-///
-/// SwiftUI never hands a hidden view to the hosting view, so this is decided from the
-/// source rather than the running screen — see source_role_linter.py,
-/// check_swiftui_hidden_from_screen_reader.
-///
-/// Elements covered (7) — every one fails:
-///   1. Pay now          — Button, hidden on itself
-///   2. Notifications    — Toggle, hidden on itself
-///   3. Volume           — Slider, hidden on itself
-///   4. Quantity         — Stepper, hidden on itself
-///   5. Search field     — TextField, hidden on itself
-///   6. Terms            — Link, hidden on itself
-///   7. Delete account   — Button inside a VStack that is hidden: the container takes
-///                         everything beneath it out of the tree
 struct AccessibleHiddenFail: View {
-
-    @State private var notifications = true
-    @State private var volume = 0.5
-    @State private var quantity = 1
-    @State private var query = ""
+    @State private var alwaysHide = true
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
 
-                    Text("Account")
-                        .font(.headline)
-                        .srcLine()
-
-                    Button("Pay now") {}
+                    // 1. Text button hidden directly.
+                    Button("Save changes") {}
                         .buttonStyle(.borderedProminent)
                         .accessibilityHidden(true)
                         .srcLine()
 
-                    Toggle("Notifications", isOn: $notifications)
-                        .accessibilityHidden(true)
-                        .srcLine()
+                    // 2. Icon button hidden directly (label present).
+                    Button {
+                    } label: {
+                        Image(systemName: "square.and.arrow.up")
+                            .font(.system(size: 28))
+                    }
+                    .accessibilityLabel("Share")
+                    .accessibilityHidden(true)
+                    .srcLine()
 
-                    Slider(value: $volume)
-                        .accessibilityLabel("Volume")
-                        .accessibilityHidden(true)
-                        .srcLine()
-
-                    Stepper("Quantity: \(quantity)", value: $quantity)
-                        .accessibilityHidden(true)
-                        .srcLine()
-
-                    TextField("Search", text: $query)
-                        .textFieldStyle(.roundedBorder)
-                        .accessibilityHidden(true)
-                        .srcLine()
-
-                    Link("Terms of service", destination: URL(string: "https://example.com/terms")!)
-                        .accessibilityHidden(true)
-                        .srcLine()
-
-                    VStack(alignment: .leading) {
-                        Button("Delete account") {}
+                    // 3. Button inside a hidden container.
+                    HStack(spacing: 16) {
+                        Text("Need help?")
+                        Button("Contact support") {}
                             .srcLine()
                     }
                     .accessibilityHidden(true)
+
+                    // 4. Button swallowed by a container that ignores children.
+                    VStack(alignment: .leading, spacing: 8) {
+                        Text("Newsletter")
+                        Button("Subscribe") {}
+                            .buttonStyle(.bordered)
+                            .srcLine()
+                    }
+                    .accessibilityElement(children: .ignore)
+
+                    // 5. Primary submit action hidden.
+                    Button("Submit") {}
+                        .buttonStyle(.borderedProminent)
+                        .tint(.green)
+                        .accessibilityHidden(true)
+                        .srcLine()
+
+                    // 6. Button in an overlay, hidden.
+                    Color.gray.opacity(0.15)
+                        .frame(height: 90)
+                        .overlay(alignment: .center) {
+                            Button("Dismiss") {}
+                                .buttonStyle(.bordered)
+                                .accessibilityHidden(true)
+                                .srcLine()
+                        }
+
+                    // 7. Toolbar button hidden (see .toolbar below).
+                    Text("Toolbar button \"Edit\" is hidden from VoiceOver.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .srcLine()   // visible element: ties this screen to this file for the hidden-control rule
+
+                    // 8. Hidden through a flag that is always true.
+                    Button("Delete account") {}
+                        .buttonStyle(.bordered)
+                        .tint(.red)
+                        .accessibilityHidden(alwaysHide)
+                        .srcLine()
                 }
                 .padding(24)
             }
-            .navigationTitle("Hidden (Fail)")
+            .background(Color.white)
+            .navigationTitle("HiddenFail")
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button("Edit") {}
+                        .accessibilityHidden(true)
+                        .srcLine()
+                }
+            }
         }
+        .preferredColorScheme(.light)
     }
 }
 
