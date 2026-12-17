@@ -399,8 +399,9 @@ final class A11yDemoScanTests: XCTestCase {
     }
 
     func testAccessibleFormLabelFail() throws {
+        // VL-FAIL-01 to 07; VL-CTRL-08 has a visible label and draws no row.
         let c = try counts("AccessibleFormLabelFail", family: "formLabel")
-        assertCount(c, Title.formFail, 3)
+        assertCount(c, Title.formFail, 7)
     }
 
     func testAccessibleFormLabelPartial() throws {
