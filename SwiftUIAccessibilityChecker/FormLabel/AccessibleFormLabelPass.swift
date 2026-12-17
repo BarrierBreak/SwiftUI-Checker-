@@ -2,12 +2,12 @@ import SwiftUI
 
 /// FORM LABEL — Pass tier.
 ///
-/// Every field has a visible label above it. Nothing is reported under BB40034 (no
+/// Every field has a visible label above it. Nothing is reported under BB40093 (no
 /// "nothing found" row).
 ///
-/// Elements covered (2) — none reports BB40034:
-///   1. Email    — TextField, Text label above    → no BB40034 row
-///   2. Password — SecureField, Text label above  → no BB40034 row
+/// Elements covered (2) — none reports BB40093:
+///   1. Email    — TextField, Text label above    → no BB40093 row
+///   2. Password — SecureField, Text label above  → no BB40093 row
 struct AccessibleFormLabelPass: View {
     @State private var email = ""
     @State private var password = ""

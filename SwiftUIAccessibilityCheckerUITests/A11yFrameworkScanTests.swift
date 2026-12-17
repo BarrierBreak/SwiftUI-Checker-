@@ -290,7 +290,7 @@ final class A11yDemoScanTests: XCTestCase {
         static let rolePass = "Accessibility role trait correctly matches element type"
         static let statePass = "Accessibility state trait correctly reflects element's actual state"
         static let buttonValidate = "Verify if button does not require interaction"
-        static let formFail = "Placeholder text used as the only accessible name — no visible label present"
+        static let formFail = "Missing visual label for form control"                                       // BB40093
         static let gestureFail = "Complex gesture has no accessibility alternative"
         static let gesturePass = "Custom action present for gesture"
         static let downFail = "Action fires on touch down instead of touch up"
@@ -394,15 +394,18 @@ final class A11yDemoScanTests: XCTestCase {
     // MARK: - Form label
 
     func testAccessibleFormLabelPass() throws {
-        assertCount(try counts("AccessibleFormLabelPass", family: "formLabel"), Title.formFail, 0)
+        let c = try counts("AccessibleFormLabelPass", family: "formLabel")
+        assertCount(c, Title.formFail, 0)
     }
 
     func testAccessibleFormLabelFail() throws {
-        assertCount(try counts("AccessibleFormLabelFail", family: "formLabel"), Title.formFail, 3)
+        let c = try counts("AccessibleFormLabelFail", family: "formLabel")
+        assertCount(c, Title.formFail, 3)
     }
 
     func testAccessibleFormLabelPartial() throws {
-        assertCount(try counts("AccessibleFormLabelPartial", family: "formLabel"), Title.formFail, 1)
+        let c = try counts("AccessibleFormLabelPartial", family: "formLabel")
+        assertCount(c, Title.formFail, 1)
     }
 
     // MARK: - Custom action

@@ -5,8 +5,8 @@ import SwiftUI
 /// One field has a visible label; one relies on its placeholder.
 ///
 /// Elements covered (2):
-///   1. Email — TextField, Text label above     → no BB40034 row
-///   2. Phone — TextField, placeholder only     → BB40034 Fail
+///   1. Email — TextField, Text label above     → no row
+///   2. Phone — TextField, placeholder only     → BB40093 Fail
 struct AccessibleFormLabelPartial: View {
     @State private var email = ""
     @State private var phone = ""

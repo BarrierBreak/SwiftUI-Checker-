@@ -3,12 +3,12 @@ import SwiftUI
 /// FORM LABEL — Fail tier.
 ///
 /// Fields whose only name is their placeholder, which vanishes as soon as the person types.
-/// Judged from source (SWIFTUI_PLACEHOLDER_ONLY_FIELD).
+/// Judged from source (SWIFTUI_FIELD_NO_VISIBLE_LABEL).
 ///
 /// Elements covered (3) — every one fails:
-///   1. Email    — TextField, placeholder only    → BB40034 Fail
-///   2. Password — SecureField, placeholder only  → BB40034 Fail
-///   3. Phone    — TextField, placeholder only    → BB40034 Fail
+///   1. Email    — TextField, placeholder only    → BB40093 Fail
+///   2. Password — SecureField, placeholder only  → BB40093 Fail
+///   3. Phone    — TextField, placeholder only    → BB40093 Fail
 struct AccessibleFormLabelFail: View {
     @State private var email = ""
     @State private var password = ""
