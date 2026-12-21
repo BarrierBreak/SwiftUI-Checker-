@@ -75,6 +75,7 @@ struct AccessibleButtonFail: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button { showToast("Filters opened") } label: { Drawn.icon(.rows) }
                         .accessibilityIdentifier("NAME-FAIL-13")
+                        .srcLine()
                 }
             }
         }

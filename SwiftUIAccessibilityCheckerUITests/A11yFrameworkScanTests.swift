@@ -290,6 +290,12 @@ final class A11yDemoScanTests: XCTestCase {
         static let rolePass = "Accessibility role trait correctly matches element type"
         static let statePass = "Accessibility state trait correctly reflects element's actual state"
         static let buttonValidate = "Verify if button does not require interaction"
+        static let nameMissingImageButton = "Missing accessible name for image button"
+        static let nameMissingButton = "Missing accessible name for button"
+        static let nameNotDescriptive = "Non-descriptive accessible name for interactive control"
+        static let nameLabelMismatch = "Accessible name for button and its visual label don't match"
+        static let nameInHint = "Accessible name for button incorrectly specified using hint"
+        static let nameVerifyDescriptive = "Verify if accessible name specified for button is descriptive"
         static let formFail = "Missing visual label for form control"                                       // BB40093
         static let gestureFail = "Complex gesture has no accessibility alternative"
         static let gesturePass = "Custom action present for gesture"
@@ -384,7 +390,15 @@ final class A11yDemoScanTests: XCTestCase {
     }
 
     func testAccessibleButtonFail() throws {
-        assertCount(try counts("AccessibleButtonFail", family: "button"), Title.buttonValidate, 3)
+        // The screen tests button NAMES (see its doc comment), so it is judged by the "name"
+        // family, not "button" (which only covers BB40001, hit testing turned off).
+        let c = try counts("AccessibleButtonFail", family: "name")
+        assertCount(c, Title.nameMissingImageButton, 4)   // 01, 10, 12, 13 (toolbar)
+        assertCount(c, Title.nameMissingButton, 4)        // 02, 03, 04, 11
+        assertCount(c, Title.nameNotDescriptive, 3)       // 05, 06, 07
+        assertCount(c, Title.nameLabelMismatch, 1)        // 09
+        assertCount(c, Title.nameInHint, 4)               // 15, 16, 17, 18
+        assertCount(c, Title.nameVerifyDescriptive, 2)    // 08 "›", 14 "Save"
     }
 
     func testAccessibleButtonPartial() throws {
