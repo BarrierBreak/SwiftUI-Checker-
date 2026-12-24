@@ -277,6 +277,11 @@ struct ContentView: View {
             DemoScreen("AccessibleTextContrastCompositedFail", AccessibleTextContrastCompositedFail()),
             DemoScreen("AccessibleTextContrastCompositedPartial", AccessibleTextContrastCompositedPartial()),
         ]),
+        DemoSection(title: "Interactive control", screens: [
+            DemoScreen("AccessibleInteractiveControlPass", AccessibleInteractiveControlPass()),
+            DemoScreen("AccessibleInteractiveControlFail", AccessibleInteractiveControlFail()),
+            DemoScreen("AccessibleInteractiveControlPartial", AccessibleInteractiveControlPartial()),
+        ]),
     ]
 }
 

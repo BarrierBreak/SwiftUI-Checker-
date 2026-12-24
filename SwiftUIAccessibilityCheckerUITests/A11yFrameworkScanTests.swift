@@ -790,6 +790,20 @@ final class A11yDemoScanTests: XCTestCase {
                    [(Title.focusOrderPass, "Pass", 1), (Title.focusOrderValidate, "Validate", 1)])
     }
 
+    // MARK: - Interactive control
+    // Placeholder screens with no rule family yet, so these only check the scan runs.
+    // Switch to `expectRows(rowCounts(_:family:), ...)` once the rule and screen content exist.
+
+    func testAccessibleInteractiveControlPass() throws {
+        try runScan(screen: "AccessibleInteractiveControlPass")
+    }
+    func testAccessibleInteractiveControlFail() throws {
+        try runScan(screen: "AccessibleInteractiveControlFail")
+    }
+    func testAccessibleInteractiveControlPartial() throws {
+        try runScan(screen: "AccessibleInteractiveControlPartial")
+    }
+
     /// Every screen in one run — the combined report, as before.
     func testAllScreens() throws {
         try runScan(screen: nil)

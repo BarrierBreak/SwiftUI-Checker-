@@ -7,8 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		8C1F351F30D8E42200058C83 /* A11yInspectTestCases in Frameworks */ = {isa = PBXBuildFile; productRef = 8C1F351E30D8E42200058C83 /* A11yInspectTestCases */; };
-		8C1F352130D8E42200058C83 /* A11yInspect_Accessibility_Framework in Frameworks */ = {isa = PBXBuildFile; productRef = 8C1F352030D8E42200058C83 /* A11yInspect_Accessibility_Framework */; };
+		8C04A6C330DBD46C00E227DE /* A11yInspectTestCases in Frameworks */ = {isa = PBXBuildFile; productRef = 8C04A6C230DBD46C00E227DE /* A11yInspectTestCases */; };
+		8C04A6C530DBD46C00E227DE /* A11yInspect_Accessibility_Framework in Frameworks */ = {isa = PBXBuildFile; productRef = 8C04A6C430DBD46C00E227DE /* A11yInspect_Accessibility_Framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -80,8 +80,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				8C1F351F30D8E42200058C83 /* A11yInspectTestCases in Frameworks */,
-				8C1F352130D8E42200058C83 /* A11yInspect_Accessibility_Framework in Frameworks */,
+				8C04A6C330DBD46C00E227DE /* A11yInspectTestCases in Frameworks */,
+				8C04A6C530DBD46C00E227DE /* A11yInspect_Accessibility_Framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -146,15 +146,15 @@
 			buildRules = (
 			);
 			dependencies = (
-				8C1F352330D8E42C00058C83 /* PBXTargetDependency */,
+				8C04A6C730DBD47500E227DE /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				EC6744A8301B6C620080BF16 /* SwiftUIAccessibilityChecker */,
 			);
 			name = SwiftUIAccessibilityChecker;
 			packageProductDependencies = (
-				8C1F351E30D8E42200058C83 /* A11yInspectTestCases */,
-				8C1F352030D8E42200058C83 /* A11yInspect_Accessibility_Framework */,
+				8C04A6C230DBD46C00E227DE /* A11yInspectTestCases */,
+				8C04A6C430DBD46C00E227DE /* A11yInspect_Accessibility_Framework */,
 			);
 			productName = SwiftUIAccessibilityChecker;
 			productReference = EC6744A6301B6C620080BF16 /* SwiftUIAccessibilityChecker.app */;
@@ -171,6 +171,7 @@
 			buildRules = (
 			);
 			dependencies = (
+				8C04A6CA30DBD48100E227DE /* PBXTargetDependency */,
 				EC6744B5301B6C640080BF16 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
@@ -238,7 +239,7 @@
 			mainGroup = EC67449D301B6C620080BF16;
 			minimizedProjectReferenceProxies = 1;
 			packageReferences = (
-				8C1F351D30D8E42200058C83 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */,
+				8C04A6C130DBD46C00E227DE /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = EC6744A7301B6C620080BF16 /* Products */;
@@ -323,9 +324,13 @@
 /* End PBXSourcesBuildPhase section */
 
 /* Begin PBXTargetDependency section */
-		8C1F352330D8E42C00058C83 /* PBXTargetDependency */ = {
+		8C04A6C730DBD47500E227DE /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
-			productRef = 8C1F352230D8E42C00058C83 /* A11yInspectSourceIndex */;
+			productRef = 8C04A6C630DBD47500E227DE /* A11yInspectSourceIndex */;
+		};
+		8C04A6CA30DBD48100E227DE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 8C04A6C930DBD48100E227DE /* A11yInspectSourceIndex */;
 		};
 		EC6744B5301B6C640080BF16 /* PBXTargetDependency */ = {
 			isa = PBXTargetDependency;
@@ -653,30 +658,35 @@
 /* End XCConfigurationList section */
 
 /* Begin XCRemoteSwiftPackageReference section */
-		8C1F351D30D8E42200058C83 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */ = {
+		8C04A6C130DBD46C00E227DE /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */ = {
 			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/BarrierBreak/A11yInspect-iOS-SPM.git";
+			repositoryURL = "https://github.com/BarrierBreak/A11yInspect-iOS-SPM";
 			requirement = {
 				kind = upToNextMajorVersion;
-				minimumVersion = 1.6.4;
+				minimumVersion = 1.7.4;
 			};
 		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		8C1F351E30D8E42200058C83 /* A11yInspectTestCases */ = {
+		8C04A6C230DBD46C00E227DE /* A11yInspectTestCases */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 8C1F351D30D8E42200058C83 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
+			package = 8C04A6C130DBD46C00E227DE /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
 			productName = A11yInspectTestCases;
 		};
-		8C1F352030D8E42200058C83 /* A11yInspect_Accessibility_Framework */ = {
+		8C04A6C430DBD46C00E227DE /* A11yInspect_Accessibility_Framework */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 8C1F351D30D8E42200058C83 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
+			package = 8C04A6C130DBD46C00E227DE /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
 			productName = A11yInspect_Accessibility_Framework;
 		};
-		8C1F352230D8E42C00058C83 /* A11yInspectSourceIndex */ = {
+		8C04A6C630DBD47500E227DE /* A11yInspectSourceIndex */ = {
 			isa = XCSwiftPackageProductDependency;
-			package = 8C1F351D30D8E42200058C83 /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
+			package = 8C04A6C130DBD46C00E227DE /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
+			productName = "plugin:A11yInspectSourceIndex";
+		};
+		8C04A6C930DBD48100E227DE /* A11yInspectSourceIndex */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 8C04A6C130DBD46C00E227DE /* XCRemoteSwiftPackageReference "A11yInspect-iOS-SPM" */;
 			productName = "plugin:A11yInspectSourceIndex";
 		};
 /* End XCSwiftPackageProductDependency section */

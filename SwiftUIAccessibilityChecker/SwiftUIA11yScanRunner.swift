@@ -223,6 +223,11 @@ enum SwiftUIA11yScan {
         A11yScreen("Composited Contrast Pass", AccessibleTextContrastCompositedPass()),
         A11yScreen("Composited Contrast Fail", AccessibleTextContrastCompositedFail()),
         A11yScreen("Composited Contrast Partial", AccessibleTextContrastCompositedPartial()),
+
+        // Interactive control — placeholder screens; no rule family is wired up for them yet.
+        A11yScreen("Interactive control Pass", AccessibleInteractiveControlPass()),
+        A11yScreen("Interactive control Fail", AccessibleInteractiveControlFail()),
+        A11yScreen("Interactive control Partial", AccessibleInteractiveControlPartial()),
     ]
 
     /// Awaited from the app's `.task`, deliberately, rather than fired into a detached
