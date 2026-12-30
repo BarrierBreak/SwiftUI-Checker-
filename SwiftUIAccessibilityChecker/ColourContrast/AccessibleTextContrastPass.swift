@@ -17,10 +17,23 @@ import SwiftUI
 ///     about 41pt tall, which clears the 22pt large-text guess, so the same card is judged
 ///     against 3:1 rather than 4.5:1 purely because of its padding.
 ///
-/// So this screen does not try to reproduce the UIKit screen's narrow margins. Every pair
-/// below clears 4.5:1 with room to spare, which means the verdict is a pass under BOTH
+/// So this screen does not try to reproduce the UIKit screen's narrow margins. Rows 1 to 12
+/// clear 4.5:1 with room to spare, which means the verdict is a pass under BOTH
 /// thresholds and does not depend on which one the height heuristic picks. The narrow cases
 /// stay on the UIKit screen, where they can be measured exactly.
+///
+/// Rows 11 to 14 test the two rules by ID: BB40018 (standard text, 4.5:1) and BB40020 (large
+/// text, 3:1). Neither ID may be reported on this screen. Rows 13 and 14 sit between the two
+/// thresholds on purpose: they pass only when the product knows that the text is large.
+///
+/// Rows 15 to 46 do the same for the other components that show text.
+///
+/// In rows 11 to 46, "expect" says what these two rules must do. "No result" means
+/// that neither may report the row. The colors, ratios, and sizes were measured on the
+/// screen that iOS draws, in light and dark mode, at the default text size.
+///
+/// iOS changes the colors of its own picker wheel and tab bar (rows 29 and 30). For these
+/// rows, the list shows the colors on the screen, not the ones in the code.
 ///
 /// Element-by-element — every ratio computed against the card's own background:
 ///   1.  Body 17pt         — #595959 on #FFFFFF → 7.00:1
@@ -33,6 +46,42 @@ import SwiftUI
 ///   8.  Badge 11pt        — #FFFFFF on #1E6B36 → 6.54:1
 ///   9.  Error 13pt        — #B3261E on #FFFFFF → 6.54:1
 ///   10. Disabled title    — #FFFFFF on #0B5FA5 → 6.57:1  (see below)
+///   11. Typed text 17pt   — #3D3D3D on #FFFFFF → 10.86:1 expect no result
+///   12. Light on dark     — #D1D1D6 on #1C1C1E → 11.18:1 expect no result
+///   13. Large 24pt        — #8A8A8E on #FFFFFF → 3.44:1  expect no result
+///   14. Button 20pt bold  — #FFFFFF on #2F80ED → 3.87:1  expect no result
+///   15. Text box 17pt     — #595959 on #FFFFFF → 7.00:1  expect no result
+///   16. Text box 24pt     — #8A8A8E on #FFFFFF → 3.44:1  expect no result
+///   17. Text field 24pt   — #8A8A8E on #FFFFFF → 3.44:1  expect no result
+///   18. Placeholder 17pt  — #595959 on #FFFFFF → 7.00:1  expect no result
+///   19. Password hint 17pt — #595959 on #FFFFFF → 7.00:1  expect no result
+///   20. Search text 17pt  — #595959 on #FFFFFF → 7.00:1  expect no result
+///   21. Link in text 17pt — #595959 on #FFFFFF → 7.00:1  expect no result
+///   22. Link 20pt bold    — #8A8A8E on #FFFFFF → 3.44:1  expect no result
+///   23. Colored word 17pt — #595959 on #FFFFFF → 7.00:1  expect no result
+///   24. Colored word 24pt — #8A8A8E on #FFFFFF → 3.44:1  expect no result
+///   25. Filled button 17pt — #FFFFFF on #0B5FA5 → 6.57:1  expect no result
+///   26. Filled button 20pt bold — #FFFFFF on #2F80ED → 3.87:1  expect no result
+///   27. Menu button 17pt  — #595959 on #FFFFFF → 7.00:1  expect no result
+///   28. Picker menu 17pt  — #595959 on #FFFFFF → 7.00:1  expect no result
+///   29. Picker wheel 22pt — #707076 on #F4F4F5 → 4.48:1  expect no result
+///   30. Tab bar item      — #141416 on #EBEBEB → 15.43:1  expect no result
+///   31. Bar title 17pt    — #595959 on #FFFFFF → 7.00:1  expect no result
+///   32. Toolbar button 17pt — #1C1C1E on #FFFFFF → 17.01:1  expect no result
+///   33. List row 17pt     — #595959 on #FFFFFF → 7.00:1  expect no result
+///   34. List header 20pt bold — #8A8A8E on #FFFFFF → 3.44:1  expect no result
+///   35. Toggle label 17pt — #595959 on #FFFFFF → 7.00:1  expect no result
+///   36. Stepper label 17pt — #595959 on #FFFFFF → 7.00:1  expect no result
+///   37. Date label 17pt   — #595959 on #FFFFFF → 7.00:1  expect no result
+///   38. Progress label 15pt — #595959 on #FFFFFF → 7.00:1  expect no result
+///   39. Icon label 17pt   — #595959 on #FFFFFF → 7.00:1  expect no result
+///   40. Navigation link 17pt — #595959 on #FFFFFF → 7.00:1  expect no result
+///   41. Expanding section 17pt — #595959 on #FFFFFF → 7.00:1  expect no result
+///   42. Group box title 17pt — #595959 on #FFFFFF → 7.00:1  expect no result
+///   43. Color picker label 17pt — #595959 on #FFFFFF → 7.00:1  expect no result
+///   44. Gauge label 17pt  — #595959 on #FFFFFF → 7.00:1  expect no result
+///   45. Labeled value 17pt — #595959 on #FFFFFF → 7.00:1  expect no result
+///   46. Empty state 17pt  — #595959 on #FFFFFF → 7.00:1  expect no result
 ///
 /// Scenario 10 is the exemption case, and it behaves differently from its UIKit counterpart.
 /// WCAG 1.4.3 exempts text in an inactive control, and UIKit's rule enforces that by skipping
@@ -109,6 +158,419 @@ struct AccessibleTextContrastPass: View {
                     }
                     .disabled(true)
                     .srcLine()
+
+                    // 11. Expect no result. Text that the user typed, dark enough to pass.
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Full name")
+                            .font(.system(size: 13, weight: .regular))
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                        TextField("Full name", text: .constant("Jane Cooper"))
+                            .textContentType(.name)
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                            .padding(10)
+                            .frame(maxWidth: 300, alignment: .leading)
+                            .background(Color(hex: "#FFFFFF"))
+                            .srcLine()
+                    }
+
+                    // 12. Expect no result. Light text on a dark panel. A checker that assumes a light
+                    // background would report it.
+                    contrastCard("Playing on Living Room TV", size: 15, weight: .regular,
+                                 foreground: "#D1D1D6", background: "#1C1C1E")
+                        .srcLine()
+
+                    // 13. Expect no result. 3.44:1 passes ONLY because 24pt is large text.
+                    contrastCard("Order history", size: 24, weight: .regular, foreground: "#8A8A8E")
+                        .accessibilityAddTraits(.isHeader)
+                        .srcLine()
+
+                    // 14. Expect no result. 3.87:1 passes ONLY because 20pt bold is large text.
+                    Button {
+                        // Intentionally does nothing: this screen is about the title's color.
+                    } label: {
+                        cardBody("Get started", size: 20, weight: .bold,
+                                 foreground: "#FFFFFF", background: "#2F80ED")
+                    }
+                    .srcLine()
+
+                    // 15. Expect no result. A text box with several lines.
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Delivery notes")
+                            .font(.system(size: 13, weight: .regular))
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                        TextEditor(text: .constant("Leave the parcel with a neighbor"))
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#595959"))
+                            .scrollContentBackground(.hidden)
+                            .padding(8)
+                            .background(Color(hex: "#FFFFFF"))
+                            .border(Color(hex: "#767676"))
+                            .frame(height: 60)
+                            .accessibilityLabel("Delivery notes")
+                            .srcLine()
+                    }
+
+                    // 16. Expect no result. The same text box with large text.
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Message to driver")
+                            .font(.system(size: 13, weight: .regular))
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                        TextEditor(text: .constant("Call me on arrival"))
+                            .font(.system(size: 24, weight: .regular))
+                            .foregroundColor(Color(hex: "#8A8A8E"))
+                            .scrollContentBackground(.hidden)
+                            .padding(8)
+                            .background(Color(hex: "#FFFFFF"))
+                            .border(Color(hex: "#767676"))
+                            .frame(height: 72)
+                            .accessibilityLabel("Message to driver")
+                            .srcLine()
+                    }
+
+                    // 17. Expect no result. Large text that the user typed.
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Postal code")
+                            .font(.system(size: 13, weight: .regular))
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                        TextField("Postal code", text: .constant("90210"))
+                            .textContentType(.postalCode)
+                            .font(.system(size: 24, weight: .regular))
+                            .foregroundColor(Color(hex: "#8A8A8E"))
+                            .padding(8)
+                            .background(Color(hex: "#FFFFFF"))
+                            .border(Color(hex: "#767676"))
+                            .srcLine()
+                    }
+
+                    // 18. Expect no result. A placeholder is real text and is not exempt.
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("City")
+                            .font(.system(size: 13, weight: .regular))
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                        TextField("City", text: .constant(""), prompt: Text("City or town").foregroundColor(Color(hex: "#595959")))
+                            .textContentType(.addressCity)
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                            .padding(8)
+                            .background(Color(hex: "#FFFFFF"))
+                            .border(Color(hex: "#767676"))
+                            .srcLine()
+                    }
+
+                    // 19. Expect no result. The hint of a password field.
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("New password")
+                            .font(.system(size: 13, weight: .regular))
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                        SecureField("New password", text: .constant(""), prompt: Text("At least 12 characters").foregroundColor(Color(hex: "#595959")))
+                            .textContentType(.newPassword)
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                            .padding(8)
+                            .background(Color(hex: "#FFFFFF"))
+                            .border(Color(hex: "#767676"))
+                            .srcLine()
+                    }
+
+                    // 20. Expect no result. The search text. `.searchable` has no setting for its color, so apps
+                    // that change it build the field like this.
+                    VStack(alignment: .leading, spacing: 4) {
+                        Text("Search products")
+                            .font(.system(size: 13, weight: .regular))
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                        HStack {
+                            Image(systemName: "magnifyingglass")
+                                .foregroundColor(Color(hex: "#3D3D3D"))
+                                .accessibilityHidden(true)
+                            TextField("Search products", text: .constant("Running shoes"))
+                                .font(.system(size: 17, weight: .regular))
+                                .foregroundColor(Color(hex: "#595959"))
+                                .srcLine()
+                        }
+                        .padding(8)
+                        .background(Color(hex: "#FFFFFF"))
+                        .border(Color(hex: "#767676"))
+                    }
+
+                    // 21. Expect no result. Only the link has this color. The rest of the sentence is dark.
+                    Text("Read our [privacy policy](https://example.com/privacy) first.")
+                        .font(.system(size: 17, weight: .regular))
+                        .foregroundColor(Color(hex: "#3D3D3D"))
+                        .tint(Color(hex: "#595959"))
+                        .background(Color(hex: "#FFFFFF"))
+                        .srcLine()
+
+                    // 22. Expect no result. A link on its own, in large text.
+                    Link("Track your order", destination: URL(string: "https://example.com/orders")!)
+                        .font(.system(size: 20, weight: .bold))
+                        .foregroundColor(Color(hex: "#8A8A8E"))
+                        .background(Color(hex: "#FFFFFF"))
+                        .srcLine()
+
+                    // 23. Expect no result. Only the last word has this color.
+                    Text("Your trial ends \(Text("tomorrow").foregroundColor(Color(hex: "#595959")))")
+                        .font(.system(size: 17, weight: .regular))
+                        .foregroundColor(Color(hex: "#3D3D3D"))
+                        .background(Color(hex: "#FFFFFF"))
+                        .srcLine()
+
+                    // 24. Expect no result. The same in large text.
+                    Text("Total \(Text("42 dollars").foregroundColor(Color(hex: "#8A8A8E")))")
+                        .font(.system(size: 24, weight: .regular))
+                        .foregroundColor(Color(hex: "#3D3D3D"))
+                        .background(Color(hex: "#FFFFFF"))
+                        .srcLine()
+
+                    // 25. Expect no result. A button in a system style. The style draws the background.
+                    Button("Pay now") {}
+                        .buttonStyle(.borderedProminent)
+                        .font(.system(size: 17, weight: .regular))
+                        .foregroundColor(Color(hex: "#FFFFFF"))
+                        .tint(Color(hex: "#0B5FA5"))
+                        .srcLine()
+
+                    // 26. Expect no result. The same button with a large title.
+                    Button("Check out") {}
+                        .buttonStyle(.borderedProminent)
+                        .font(.system(size: 20, weight: .bold))
+                        .foregroundColor(Color(hex: "#FFFFFF"))
+                        .tint(Color(hex: "#2F80ED"))
+                        .srcLine()
+
+                    // 27. Expect no result. A button that opens a menu.
+                    Menu {
+                        Button("Newest first") {}
+                        Button("Oldest first") {}
+                    } label: {
+                        Text("Sort by date")
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#595959"))
+                            .background(Color(hex: "#FFFFFF"))
+                    }
+                    .srcLine()
+
+                    // 28. Expect no result. The value of a picker in the menu style.
+                    // `.segmented` has no setting for its text color.
+                    Picker("Size", selection: .constant("Medium")) {
+                        Text("Medium").tag("Medium")
+                        Text("Large").tag("Large")
+                    }
+                    .pickerStyle(.menu)
+                    .tint(Color(hex: "#595959"))
+                    .background(Color(hex: "#FFFFFF"))
+                    .srcLine()
+
+                    // 29. Expect no result. The rows of a picker wheel. iOS draws a gray band behind the chosen one.
+                    Picker("Country", selection: .constant("Canada")) {
+                        Text("Canada")
+                            .font(.system(size: 22, weight: .regular))
+                            .foregroundColor(Color(hex: "#6E6E73"))
+                            .tag("Canada")
+                    }
+                    .pickerStyle(.wheel)
+                    .frame(height: 120)
+                    .background(Color(hex: "#FFFFFF"))
+                    .environment(\.colorScheme, .light)
+                    .srcLine()
+
+                    // 30. Expect no result. The title of the selected tab. SwiftUI has no setting for the others.
+                    TabView {
+                        Text("Welcome back")
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                            .tabItem { Label("Home", systemImage: "house") }
+                        Text("No orders yet")
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                            .tabItem { Label("Orders", systemImage: "bag") }
+                    }
+                    .tint(Color(hex: "#1C1C1E"))
+                    .frame(height: 160)
+                    .background(Color(hex: "#FFFFFF"))
+                    .environment(\.colorScheme, .light)
+                    .srcLine()
+
+                    // 31. Expect no result. The title of a navigation bar.
+                    // 32. Expect no result. A text button in it.
+                    NavigationStack {
+                        Color(hex: "#FFFFFF")
+                            .toolbar {
+                                ToolbarItem(placement: .principal) {
+                                    Text("Account")
+                                        .font(.system(size: 17, weight: .regular))
+                                        .foregroundColor(Color(hex: "#595959"))
+                                        .accessibilityAddTraits(.isHeader)
+                                }
+                                ToolbarItem(placement: .topBarTrailing) {
+                                    Button {
+                                    } label: {
+                                        Text("Archive")
+                                            .font(.system(size: 17, weight: .regular))
+                                            .foregroundColor(Color(hex: "#1C1C1E"))
+                                    }
+                                }
+                            }
+                    }
+                    .frame(height: 120)
+                    .environment(\.colorScheme, .light)
+                    .srcLine()
+
+                    // 33. Expect no result. A row of a list.
+                    // 34. Expect no result. The header above it.
+                    List {
+                        Section {
+                            Text("Home address")
+                                .font(.system(size: 17, weight: .regular))
+                                .foregroundColor(Color(hex: "#595959"))
+                                .listRowBackground(Color(hex: "#FFFFFF"))
+                        } header: {
+                            Text("Saved places")
+                                .font(.system(size: 20, weight: .bold))
+                                .foregroundColor(Color(hex: "#8A8A8E"))
+                                .textCase(nil)
+                                .accessibilityAddTraits(.isHeader)
+                        }
+                    }
+                    .listStyle(.plain)
+                    .scrollDisabled(true)
+                    .frame(height: 120)
+                    .environment(\.colorScheme, .light)
+                    .srcLine()
+
+                    // 35. Expect no result. The label of a toggle.
+                    Toggle(isOn: .constant(true)) {
+                        Text("Order updates")
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#595959"))
+                    }
+                    .background(Color(hex: "#FFFFFF"))
+                    .srcLine()
+
+                    // 36. Expect no result. The label of a stepper.
+                    Stepper(value: .constant(2), in: 1...9) {
+                        Text("Number of guests")
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#595959"))
+                    }
+                    .background(Color(hex: "#FFFFFF"))
+                    .accessibilityValue("2")
+                    .environment(\.colorScheme, .light)
+                    .srcLine()
+
+                    // 37. Expect no result. The label of a date picker. The date itself has no setting for its color.
+                    DatePicker(selection: .constant(Date(timeIntervalSince1970: 0)), displayedComponents: .date) {
+                        Text("Delivery date")
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#595959"))
+                    }
+                    .background(Color(hex: "#FFFFFF"))
+                    .environment(\.colorScheme, .light)
+                    .srcLine()
+
+                    // 38. Expect no result. The label of a progress bar.
+                    ProgressView(value: 0.4) {
+                        Text("Uploading photos")
+                            .font(.system(size: 15, weight: .regular))
+                            .foregroundColor(Color(hex: "#595959"))
+                    }
+                    .background(Color(hex: "#FFFFFF"))
+                    .srcLine()
+
+                    // 39. Expect no result. Text with an icon beside it.
+                    Label {
+                        Text("Downloads")
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#595959"))
+                    } icon: {
+                        Image(systemName: "arrow.down.circle")
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                    }
+                    .background(Color(hex: "#FFFFFF"))
+                    .srcLine()
+
+                    // 40. Expect no result. A link to another screen.
+                    NavigationStack {
+                        NavigationLink {
+                            Text("Order details")
+                        } label: {
+                            Text("See all orders")
+                                .font(.system(size: 17, weight: .regular))
+                                .foregroundColor(Color(hex: "#595959"))
+                        }
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                        .background(Color(hex: "#FFFFFF"))
+                        .srcLine()
+                    }
+                    .frame(height: 100)
+                    .environment(\.colorScheme, .light)
+
+                    // 41. Expect no result. The label of an expanding section.
+                    DisclosureGroup {
+                        Text("Free over 50 dollars")
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                    } label: {
+                        Text("Shipping costs")
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#595959"))
+                    }
+                    .background(Color(hex: "#FFFFFF"))
+                    .srcLine()
+
+                    // 42. Expect no result. The title of a group box.
+                    GroupBox {
+                        Text("2 items")
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                    } label: {
+                        Text("Your basket")
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#595959"))
+                            .srcLine()
+                    }
+                    .backgroundStyle(Color(hex: "#FFFFFF"))
+
+                    // 43. Expect no result. The label of a color picker.
+                    ColorPicker(selection: .constant(Color(hex: "#0B5FA5"))) {
+                        Text("Card color")
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#595959"))
+                    }
+                    .background(Color(hex: "#FFFFFF"))
+                    .srcLine()
+
+                    // 44. Expect no result. The label of a gauge.
+                    Gauge(value: 0.4) {
+                        Text("Battery level")
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#595959"))
+                    }
+                    .gaugeStyle(.linearCapacity)
+                    .background(Color(hex: "#FFFFFF"))
+                    .srcLine()
+
+                    // 45. Expect no result. The value beside a label. The label is dark.
+                    LabeledContent {
+                        Text("Paid by card")
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#595959"))
+                    } label: {
+                        Text("Payment")
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                    }
+                    .background(Color(hex: "#FFFFFF"))
+                    .srcLine()
+
+                    // 46. Expect no result. The message of an empty screen. Its title is dark.
+                    ContentUnavailableView {
+                        Text("No reviews yet")
+                            .font(.system(size: 20, weight: .bold))
+                            .foregroundColor(Color(hex: "#3D3D3D"))
+                    } description: {
+                        Text("Your reviews appear here")
+                            .font(.system(size: 17, weight: .regular))
+                            .foregroundColor(Color(hex: "#595959"))
+                    }
+                    .frame(height: 120)
+                    .background(Color(hex: "#FFFFFF"))
+                    .srcLine()
                 }
                 .padding()
             }
@@ -130,10 +592,11 @@ struct AccessibleTextContrastPass: View {
 func contrastCard(
     _ text: String,
     size: CGFloat,
+    weight: Font.Weight = .heavy,
     foreground: String,
     background: String = "#FFFFFF"
 ) -> some View {
-    cardBody(text, size: size, foreground: foreground, background: background)
+    cardBody(text, size: size, weight: weight, foreground: foreground, background: background)
 }
 
 /// The card without the `.srcLine()` tag, so a `Button` can wrap it as its own label and the
@@ -142,11 +605,12 @@ func contrastCard(
 func cardBody(
     _ text: String,
     size: CGFloat,
+    weight: Font.Weight = .heavy,
     foreground: String,
     background: String = "#FFFFFF"
 ) -> some View {
     Text(text)
-        .font(.system(size: size, weight: .heavy))
+        .font(.system(size: size, weight: weight))
         .foregroundColor(Color(hex: foreground))
         .padding(10)
         .frame(maxWidth: 300, alignment: .leading)

@@ -309,7 +309,10 @@ final class A11yDemoScanTests: XCTestCase {
         static let obscuredValidate = "Check if focus indicator is obscured by another element"
         static let modalNoControls = "Modal has no keyboard-focusable interactive controls"
         static let modalNoEscape = "Modal dialog inaccessible for screen reader users"
-        static let tabValidate = "Check if tab control needs to be hidden for screen reader user"
+        static let tabValidate = "Verify if Tab is hidden from assistive technologies correctly"                   // BB40036
+        static let segmentNamesValidate = "Verify if accessible name specified for segmented control is descriptive" // BB40037
+        static let segmentTextNoName = "Missing accessible name for segmented control"                             // BB40038
+        static let segmentImageNoName = "Missing accessible name for image based segmented control"                // BB40039
         static let titlePass = "Title is specified for screen"
         static let gestureKbPass = "Gesture-only control is operable with keyboard"
         static let gestureKbFail = "Gesture-only control not operable with keyboard"
@@ -538,19 +541,33 @@ final class A11yDemoScanTests: XCTestCase {
         assertCount(c, Title.modalNoEscape, 1)
     }
 
+    // Tab control: one Validate row for each control whose tabs all have a name, and one Fail row for
+    // each tab with no name. Custom strips made of buttons are judged by the button rules instead.
+
+    /// 34 cases, less the custom strips 27 to 30.
     func testAccessibleTabControlPass() throws {
         let c = try counts("AccessibleTabControlPass", family: "tabControl")
         assertCount(c, Title.tabValidate, 0)
+        assertCount(c, Title.segmentNamesValidate, 30)
+        assertCount(c, Title.segmentTextNoName, 0)
+        assertCount(c, Title.segmentImageNoName, 0)
     }
 
     func testAccessibleTabControlFail() throws {
         let c = try counts("AccessibleTabControlFail", family: "tabControl")
-        assertCount(c, Title.tabValidate, 2)
+        assertCount(c, Title.tabValidate, 0)
+        assertCount(c, Title.segmentNamesValidate, 0)
+        assertCount(c, Title.segmentTextNoName, 22)
+        assertCount(c, Title.segmentImageNoName, 44)
     }
 
+    /// 17 named controls, less the custom strips 25, 27 and 29.
     func testAccessibleTabControlPartial() throws {
         let c = try counts("AccessibleTabControlPartial", family: "tabControl")
-        assertCount(c, Title.tabValidate, 1)
+        assertCount(c, Title.tabValidate, 0)
+        assertCount(c, Title.segmentNamesValidate, 14)
+        assertCount(c, Title.segmentTextNoName, 7)
+        assertCount(c, Title.segmentImageNoName, 21)
     }
 
     func testAccessibleScreenTitlePass() throws {
