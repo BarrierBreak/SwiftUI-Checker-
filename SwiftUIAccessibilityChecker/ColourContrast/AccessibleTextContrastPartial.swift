@@ -96,7 +96,7 @@ import SwiftUI
 /// BB40008 (standard text) and BB40009 (large text) ask a person to check the contrast. The
 /// XCTest library and the overlay must ask when a color can change, because then one
 /// measurement isn't enough. These rows pass on the screen in light mode. Rows 47 to 54, and
-/// 13 and up, fail in dark mode or with Increase Contrast.
+/// 59 and up, fail in dark mode or with Increase Contrast.
 ///
 /// Rows 55 to 58 look alike, but other rules cover them: text over an image (BB40010 and
 /// BB40014) and text with opacity (BB40011 and BB40016).
