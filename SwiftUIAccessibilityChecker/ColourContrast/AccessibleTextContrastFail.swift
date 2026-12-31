@@ -152,6 +152,60 @@ import SwiftUI
 /// Not here, because SwiftUI has no setting for the color: the text of `.searchable`, of a
 /// segmented picker, of the tabs that aren't selected, of a date, and of an alert.
 ///
+/// TEXT THAT PASSES: BB40022 and BB40024, rows 11 to 121.
+///
+/// BB40022 (large text) and BB40024 (standard text) say that the contrast is sufficient. They
+/// are passed checks, not problems. Large text is at least 18pt, or at least 14pt and bold, and
+/// needs 3:1. Standard text needs 4.5:1.
+///
+/// The XCTest library and the overlay number these two checks BB40522 and BB40524.
+///
+/// The text that a row tests may not get one of these two IDs, because a passed check would
+/// hide the problem. That includes rows 1 to 91.
+///
+/// Every text below is under both limits, so it needs the ID of a problem.
+///
+/// Rows 92 to 101 set the size in different ways. Rows 102 to 121 show each component in the
+/// size that it doesn't have in rows 15 to 46. The tab bar, the picker menu, and the navigation
+/// bar aren't there: SwiftUI has no setting for the text size of a tab, iOS always shows the
+/// value of a picker menu at 17pt, and the bar at the top of the screen has no room for more
+/// buttons.
+///
+/// Each row tests one text. The others, such as the label of a field, the dark message of an
+/// empty screen, or the name beside a value, pass and aren't part of the test.
+///
+/// Rows for BB40022 and BB40024 (30 new):
+///   92. Text 17pt                  #A6A6A6 on #FFFFFF, 2.43:1    expect BB40018
+///   93. Text 18pt                  #A6A6A6 on #FFFFFF, 2.43:1    expect BB40020
+///   94. Text 13pt bold             #A6A6A6 on #FFFFFF, 2.43:1    expect BB40018
+///   95. Text 14pt bold             #A6A6A6 on #FFFFFF, 2.43:1    expect BB40020
+///   96. Text 14pt heavy            #A6A6A6 on #FFFFFF, 2.43:1    expect BB40020
+///   97. Body style 17pt            #A6A6A6 on #FFFFFF, 2.43:1    expect BB40018
+///   98. Title style 28pt           #A6A6A6 on #FFFFFF, 2.43:1    expect BB40020
+///   99. Custom font 18pt           #A6A6A6 on #FFFFFF, 2.43:1    expect BB40020
+///   100. Light on dark 17pt         #5A5A5E on #1C1C1E, 2.48:1    expect BB40018
+///   101. Light on dark 24pt         #5A5A5E on #1C1C1E, 2.48:1    expect BB40020
+///   102. Placeholder 24pt           #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   103. Password hint 24pt         #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   104. Search text 20pt           #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   105. Link in text 24pt          #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   106. Link 17pt                  #B4B4B4 on #FFFFFF, 2.07:1    expect BB40018
+///   107. Menu button 20pt bold      #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   108. List row 24pt              #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   109. List header 13pt           #B4B4B4 on #FFFFFF, 2.07:1    expect BB40018
+///   110. Toggle label 20pt          #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   111. Stepper label 20pt         #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   112. Date label 20pt            #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   113. Progress label 20pt        #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   114. Icon label 20pt            #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   115. Navigation link 20pt       #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   116. Expanding section 20pt     #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   117. Group box title 20pt bold  #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   118. Color picker label 20pt    #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   119. Gauge label 20pt           #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   120. Labeled value 20pt         #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///   121. Empty state 22pt bold      #B4B4B4 on #FFFFFF, 2.07:1    expect BB40020
+///
 /// Deliberately broken; reference only.
 struct AccessibleTextContrastFail: View {
 
@@ -1109,11 +1163,335 @@ struct AccessibleTextContrastFail: View {
                     .frame(height: 120)
                     .background(Color(hex: "#FFFFFF"))
                     .srcLine()
+
+                    // Rows 92 to 121, in the struct below.
+                    TextSizeRows()
                 }
                 .padding()
             }
             .navigationTitle("Text Contrast (Fail)")
         }
+    }
+}
+
+// MARK: - BB40022 and BB40024: text that passes
+
+/// Rows 92 to 121. Each case has the same text and size on the Pass, Partial, and Fail
+/// screens. Only the color differs.
+private struct TextSizeRows: View {
+    var body: some View {
+        // 92. Expect BB40018. Standard text needs 4.5:1.
+        Text("The pool closes at ten")
+            .font(.system(size: 17, weight: .regular))
+            .foregroundColor(Color(hex: "#A6A6A6"))
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 93. Expect BB40020. From 18pt, text is large and needs only 3:1.
+        Text("Class timetable")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#A6A6A6"))
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 94. Expect BB40018. Bold text is large from 14pt. This is one point smaller.
+        Text("Towels are free")
+            .font(.system(size: 13, weight: .bold))
+            .foregroundColor(Color(hex: "#A6A6A6"))
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 95. Expect BB40020. The smallest bold text that is large.
+        Text("Open on holidays")
+            .font(.system(size: 14, weight: .bold))
+            .foregroundColor(Color(hex: "#A6A6A6"))
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 96. Expect BB40020. Heavy is bolder than bold, so 14pt is large text.
+        Text("Beginners are welcome")
+            .font(.system(size: 14, weight: .heavy))
+            .foregroundColor(Color(hex: "#A6A6A6"))
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 97. Expect BB40018. The size comes from a text style.
+        Text("Bring your own mat")
+            .font(.body)
+            .foregroundColor(Color(hex: "#A6A6A6"))
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 98. Expect BB40020. The size comes from a text style.
+        Text("Winter course")
+            .font(.title)
+            .foregroundColor(Color(hex: "#A6A6A6"))
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 99. Expect BB40020. A font from its name and size.
+        Text("Swim with us")
+            .font(.custom("Georgia", fixedSize: 18))
+            .foregroundColor(Color(hex: "#A6A6A6"))
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 100. Expect BB40018. The background is darker than the text.
+        Text("Lights go off at eleven")
+            .font(.system(size: 17, weight: .regular))
+            .foregroundColor(Color(hex: "#5A5A5E"))
+            .background(Color(hex: "#1C1C1E"))
+            .srcLine()
+
+        // 101. Expect BB40020. The background is darker than the text.
+        Text("Night session")
+            .font(.system(size: 24, weight: .regular))
+            .foregroundColor(Color(hex: "#5A5A5E"))
+            .background(Color(hex: "#1C1C1E"))
+            .srcLine()
+
+        // MARK: BB40022 and BB40024: the other components that show text
+
+        // 102. Expect BB40020. The hint of an empty field takes the size of the field.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("First name")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            TextField("First name", text: .constant(""), prompt: Text("As on your card").foregroundColor(Color(hex: "#B4B4B4")))
+                .textContentType(.givenName)
+                .font(.system(size: 24, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .padding(8)
+                .background(Color(hex: "#FFFFFF"))
+                .border(Color(hex: "#767676"))
+                .srcLine()
+        }
+
+        // 103. Expect BB40020. The hint of a password field.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Club password")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            SecureField("Club password", text: .constant(""), prompt: Text("Your password").foregroundColor(Color(hex: "#B4B4B4")))
+                .textContentType(.password)
+                .font(.system(size: 24, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .padding(8)
+                .background(Color(hex: "#FFFFFF"))
+                .border(Color(hex: "#767676"))
+                .srcLine()
+        }
+
+        // 104. Expect BB40020. The search text. `.searchable` has no setting for its color, so apps
+        // that change it build the field like this.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Search classes")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            HStack {
+                Image(systemName: "magnifyingglass")
+                    .foregroundColor(Color(hex: "#3D3D3D"))
+                    .accessibilityHidden(true)
+                TextField("Search classes", text: .constant("Yoga for two"))
+                    .font(.system(size: 20, weight: .regular))
+                    .foregroundColor(Color(hex: "#B4B4B4"))
+                    .srcLine()
+            }
+            .padding(8)
+            .background(Color(hex: "#FFFFFF"))
+            .border(Color(hex: "#767676"))
+        }
+
+        // 105. Expect BB40020. Only the link has this color. The rest of the sentence is dark.
+        Text("See the [house rules](https://example.com/rules) first.")
+            .font(.system(size: 24, weight: .regular))
+            .foregroundColor(Color(hex: "#3D3D3D"))
+            .tint(Color(hex: "#B4B4B4"))
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 106. Expect BB40018. A link on its own, in standard text.
+        Link("Find a club near you", destination: URL(string: "https://example.com/clubs")!)
+            .font(.system(size: 17, weight: .regular))
+            .foregroundColor(Color(hex: "#B4B4B4"))
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 107. Expect BB40020. A button that opens a menu.
+        Menu {
+            Button("Easy") {}
+            Button("Hard") {}
+        } label: {
+            Text("Choose a level")
+                .font(.system(size: 20, weight: .bold))
+                .foregroundColor(Color(hex: "#B4B4B4"))
+                .background(Color(hex: "#FFFFFF"))
+        }
+        .srcLine()
+
+        // 108. Expect BB40020. A row of a list.
+        // 109. Expect BB40018. The header above it.
+        List {
+            Section {
+                Text("Stretching")
+                    .font(.system(size: 24, weight: .regular))
+                    .foregroundColor(Color(hex: "#B4B4B4"))
+                    .listRowBackground(Color(hex: "#FFFFFF"))
+            } header: {
+                Text("Before you start")
+                    .font(.system(size: 13, weight: .regular))
+                    .foregroundColor(Color(hex: "#B4B4B4"))
+                    .textCase(nil)
+                    .accessibilityAddTraits(.isHeader)
+            }
+        }
+        .listStyle(.plain)
+        .scrollDisabled(true)
+        .frame(height: 130)
+        .environment(\.colorScheme, .light)
+        .srcLine()
+
+        // 110. Expect BB40020. The label of a toggle.
+        Toggle(isOn: .constant(true)) {
+            Text("Daily reminder")
+                .font(.system(size: 20, weight: .regular))
+                .foregroundColor(Color(hex: "#B4B4B4"))
+        }
+        .background(Color(hex: "#FFFFFF"))
+        .srcLine()
+
+        // 111. Expect BB40020. The label of a stepper.
+        Stepper(value: .constant(3), in: 1...9) {
+            Text("Laps per day")
+                .font(.system(size: 20, weight: .regular))
+                .foregroundColor(Color(hex: "#B4B4B4"))
+        }
+        .background(Color(hex: "#FFFFFF"))
+        .accessibilityValue("3")
+        .environment(\.colorScheme, .light)
+        .srcLine()
+
+        // 112. Expect BB40020. The label of a date picker. The date itself has no setting for its
+        // color.
+        DatePicker(selection: .constant(Date(timeIntervalSince1970: 0)), displayedComponents: .date) {
+            Text("Start date")
+                .font(.system(size: 20, weight: .regular))
+                .foregroundColor(Color(hex: "#B4B4B4"))
+        }
+        .background(Color(hex: "#FFFFFF"))
+        .environment(\.colorScheme, .light)
+        .srcLine()
+
+        // 113. Expect BB40020. The label of a progress bar.
+        ProgressView(value: 0.6) {
+            Text("Loading your plan")
+                .font(.system(size: 20, weight: .regular))
+                .foregroundColor(Color(hex: "#B4B4B4"))
+        }
+        .background(Color(hex: "#FFFFFF"))
+        .srcLine()
+
+        // 114. Expect BB40020. Text with an icon beside it.
+        Label {
+            Text("Water fountain")
+                .font(.system(size: 20, weight: .regular))
+                .foregroundColor(Color(hex: "#B4B4B4"))
+        } icon: {
+            Image(systemName: "drop")
+                .foregroundColor(Color(hex: "#3D3D3D"))
+        }
+        .background(Color(hex: "#FFFFFF"))
+        .srcLine()
+
+        // 115. Expect BB40020. A link to another screen.
+        NavigationStack {
+            NavigationLink {
+                Text("Course details")
+            } label: {
+                Text("See all courses")
+                    .font(.system(size: 20, weight: .regular))
+                    .foregroundColor(Color(hex: "#B4B4B4"))
+            }
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+        }
+        .frame(height: 100)
+        .environment(\.colorScheme, .light)
+
+        // 116. Expect BB40020. The label of an expanding section.
+        DisclosureGroup {
+            Text("Towel and locker")
+                .foregroundColor(Color(hex: "#3D3D3D"))
+        } label: {
+            Text("What is included")
+                .font(.system(size: 20, weight: .regular))
+                .foregroundColor(Color(hex: "#B4B4B4"))
+        }
+        .background(Color(hex: "#FFFFFF"))
+        .srcLine()
+
+        // 117. Expect BB40020. The title of a group box.
+        GroupBox {
+            Divider()
+        } label: {
+            Text("Your coach")
+                .font(.system(size: 20, weight: .bold))
+                .foregroundColor(Color(hex: "#B4B4B4"))
+                .srcLine()
+        }
+        .backgroundStyle(Color(hex: "#FFFFFF"))
+
+        // 118. Expect BB40020. The label of a color picker. Combined with its label, it has a name
+        // of its own.
+        ColorPicker(selection: .constant(Color(hex: "#0B5FA5"))) {
+            Text("Shirt color")
+                .font(.system(size: 20, weight: .regular))
+                .foregroundColor(Color(hex: "#B4B4B4"))
+        }
+        .background(Color(hex: "#FFFFFF"))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .srcLine()
+
+        // 119. Expect BB40020. The label of a gauge.
+        Gauge(value: 0.6) {
+            Text("Heart rate")
+                .font(.system(size: 20, weight: .regular))
+                .foregroundColor(Color(hex: "#B4B4B4"))
+        }
+        .gaugeStyle(.linearCapacity)
+        .background(Color(hex: "#FFFFFF"))
+        .srcLine()
+
+        // 120. Expect BB40020. The value beside a label. The label is dark.
+        LabeledContent {
+            Text("At the front desk")
+                .font(.system(size: 20, weight: .regular))
+                .foregroundColor(Color(hex: "#B4B4B4"))
+        } label: {
+            Text("Keys")
+                .foregroundColor(Color(hex: "#3D3D3D"))
+        }
+        .background(Color(hex: "#FFFFFF"))
+        .srcLine()
+
+        // 121. Expect BB40020. The title of an empty screen. Its message is dark.
+        ContentUnavailableView {
+            Text("No workouts yet")
+                .font(.system(size: 22, weight: .bold))
+                .foregroundColor(Color(hex: "#B4B4B4"))
+        } description: {
+            Text("Your workouts appear here")
+                .font(.system(size: 15, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+        }
+        .frame(height: 120)
+        .background(Color(hex: "#FFFFFF"))
+        .srcLine()
     }
 }
 

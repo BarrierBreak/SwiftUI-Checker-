@@ -56,7 +56,7 @@ import SwiftUI
 /// The rule lists of the XCTest library and the overlay number these two checks BB40510 and
 /// BB40511.
 ///
-/// Rows 33 and up repeat both cases for each component that shows text.
+/// Rows 33 to 92 repeat both cases for each component that shows text.
 ///
 /// Not here, because SwiftUI has no setting for the color: the text of `.searchable`, of a
 /// segmented picker, of the tabs that aren't selected, of a date, and of an alert.
@@ -144,6 +144,93 @@ import SwiftUI
 ///   90. Labeled value 17pt at full opacity          expect no result
 ///   91. Solid empty state 17pt over a photo         expect no result
 ///   92. Empty state 17pt at full opacity            expect no result
+///
+/// CHECKS BY A PERSON, LARGE TEXT: BB40014 and BB40016, rows 29 to 32 and 93 to 164.
+///
+/// Large text is at least 18pt, or at least 14pt and bold. It needs 3:1 instead of 4.5:1.
+///
+/// No row below needs BB40014 (large text over an image) or BB40016 (large text with opacity). The
+/// text is in front of a solid color, or the opacity is 1, or WCAG 1.4.3 doesn't apply.
+///
+/// Rows 93 to 112 show other ways to write large text. Rows 113 to 164 repeat both cases for each
+/// component that shows text. The tab bar, the picker menu, and the navigation bar aren't there:
+/// SwiftUI has no setting for the text size of a tab, iOS always shows the value of a picker menu
+/// at 17pt, and SwiftUI moves the buttons of every bar to the one at the top of this screen, where
+/// rows 61 to 64 fill the space.
+///
+/// Rows for BB40014 and BB40016 (72, and rows 29 to 32 above):
+///   93. Photo under a solid layer 18pt               expect no result
+///   94. Text below a photo 18pt                      expect no result
+///   95. Solid box on a photo card 18pt               expect no result
+///   96. Gradient line below the text 18pt            expect no result
+///   97. Photo beside the text 18pt                   expect no result
+///   98. Solid badge on a photo 14pt heavy            expect no result
+///   99. Hidden photo 14pt bold                       expect no result
+///   100. Solid panel, title style 28pt                expect no result
+///   101. Solid panel, custom font 18pt                expect no result
+///   102. Unavailable button over a photo 18pt         expect no result
+///   103. Background at full opacity 18pt              expect no result
+///   104. Invisible text 18pt                          expect no result
+///   105. Solid box on a see-through layer 18pt        expect no result
+///   106. See-through line below the text 18pt         expect no result
+///   107. Color with full opacity 18pt                 expect no result
+///   108. See-through icon beside the text 14pt heavy  expect no result
+///   109. See-through shadow 14pt bold                 expect no result
+///   110. Title style at full opacity 28pt             expect no result
+///   111. Custom font at full opacity 18pt             expect no result
+///   112. Unavailable button at 40% 18pt               expect no result
+///   113. Solid text box 18pt over a photo             expect no result
+///   114. Text box 18pt at full opacity                expect no result
+///   115. Solid text field 18pt over a photo           expect no result
+///   116. Text field 18pt at full opacity              expect no result
+///   117. Solid placeholder 18pt over a photo          expect no result
+///   118. Placeholder 18pt at full opacity             expect no result
+///   119. Solid password hint 18pt over a photo        expect no result
+///   120. Password hint 18pt at full opacity           expect no result
+///   121. Solid search text 18pt over a photo          expect no result
+///   122. Search text 18pt at full opacity             expect no result
+///   123. Solid link in text 18pt over a photo         expect no result
+///   124. Link in text 18pt at full opacity            expect no result
+///   125. Solid link 18pt over a photo                 expect no result
+///   126. Link 18pt at full opacity                    expect no result
+///   127. Solid colored word 18pt over a photo         expect no result
+///   128. Colored word 18pt at full opacity            expect no result
+///   129. Solid button 18pt over a photo               expect no result
+///   130. Button 18pt at full opacity                  expect no result
+///   131. Solid filled button 18pt over a photo        expect no result
+///   132. Filled button 18pt at full opacity           expect no result
+///   133. Solid menu button 18pt over a photo          expect no result
+///   134. Menu button 18pt at full opacity             expect no result
+///   135. Solid picker wheel 18pt over a photo         expect no result
+///   136. Picker wheel 18pt at full opacity            expect no result
+///   137. Solid list row 18pt over a photo             expect no result
+///   138. Solid list header 18pt over a photo          expect no result
+///   139. List row 18pt at full opacity                expect no result
+///   140. List header 18pt at full opacity             expect no result
+///   141. Solid toggle label 18pt over a photo         expect no result
+///   142. Toggle label 18pt at full opacity            expect no result
+///   143. Solid stepper label 18pt over a photo        expect no result
+///   144. Stepper label 18pt at full opacity           expect no result
+///   145. Solid date label 18pt over a photo           expect no result
+///   146. Date label 18pt at full opacity              expect no result
+///   147. Solid progress label 18pt over a photo       expect no result
+///   148. Progress label 18pt at full opacity          expect no result
+///   149. Solid icon label 18pt over a photo           expect no result
+///   150. Icon label 18pt at full opacity              expect no result
+///   151. Solid navigation link 18pt over a photo      expect no result
+///   152. Navigation link 18pt at full opacity         expect no result
+///   153. Solid expanding section 18pt over a photo    expect no result
+///   154. Expanding section 18pt at full opacity       expect no result
+///   155. Solid group box title 18pt over a photo      expect no result
+///   156. Group box title 18pt at full opacity         expect no result
+///   157. Solid color picker label 18pt over a photo   expect no result
+///   158. Color picker label 18pt at full opacity      expect no result
+///   159. Solid gauge label 18pt over a photo          expect no result
+///   160. Gauge label 18pt at full opacity             expect no result
+///   161. Solid labeled value 18pt over a photo        expect no result
+///   162. Labeled value 18pt at full opacity           expect no result
+///   163. Solid empty state 18pt over a photo          expect no result
+///   164. Empty state 18pt at full opacity             expect no result
 struct AccessibleTextContrastCompositedPass: View {
 
     /// Dark trees in front of a light gray sky.
@@ -1364,6 +1451,8 @@ struct AccessibleTextContrastCompositedPass: View {
                     .padding(0)
                     .background(Color(hex: "#1C1C1E").opacity(1))
                     .srcLine()
+
+                    LargeTextRows(photo: photo)
                 }
                 .padding()
             }
@@ -1371,6 +1460,939 @@ struct AccessibleTextContrastCompositedPass: View {
         }
     }
 }
+
+/// Rows 93 to 164: large text, BB40014 and BB40016.
+private struct LargeTextRows: View {
+    let photo: UIImage
+    @State private var wallColor = Color.blue
+    @State private var doorColor = Color.red
+
+    var body: some View {
+        // MARK: Checks by a person: large text over an image, BB40014
+
+        // 93. Expect no result. A black layer covers the whole photo.
+        Text("A quiet village")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(.white)
+            .padding(12)
+            .background(Color.black.opacity(1))
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 94. Expect no result. The photo ends above the text.
+        VStack(alignment: .leading, spacing: 0) {
+            Image(uiImage: photo)
+                .accessibilityHidden(true)
+            Text("The stone bridge")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .padding(6)
+                .background(Color(hex: "#FFFFFF"))
+        }
+        .srcLine()
+
+        // 95. Expect no result. The photo is behind the card, but the box around the text is solid.
+        ZStack {
+            Image(uiImage: photo)
+                .accessibilityHidden(true)
+            VStack {
+                Text("Evening in the park")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(Color(hex: "#1C1C1E"))
+            }
+            .padding(12)
+            .background(Color(hex: "#FFFFFF"))
+        }
+        .srcLine()
+
+        // 96. Expect no result. The gradient is only a thin line below the text.
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Lights of the city")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .padding(6)
+                .background(Color(hex: "#FFFFFF"))
+            LinearGradient(
+                colors: [Color(hex: "#5B2C83"), Color(hex: "#F5A9C8")],
+                startPoint: .leading,
+                endPoint: .trailing
+            )
+            .frame(width: 190, height: 4)
+        }
+        .srcLine()
+
+        // 97. Expect no result. The photo is next to the text, not behind it.
+        HStack(spacing: 12) {
+            Image(uiImage: photo)
+                .resizable()
+                .frame(width: 60, height: 30)
+                .accessibilityHidden(true)
+            Text("Leaves on the path")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .background(Color(hex: "#FFFFFF"))
+        }
+        .srcLine()
+
+        // 98. Expect no result. A solid badge on the photo. Heavy is bolder than bold.
+        Text("Staff favorites")
+            .font(.system(size: 14, weight: .heavy))
+            .foregroundColor(Color(hex: "#1C1C1E"))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF"))
+            .padding(12)
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 99. Expect no result. The photo is hidden, so the text is on the solid card.
+        Text("Only this month")
+            .font(.system(size: 14))
+            .bold()
+            .foregroundColor(Color(hex: "#1C1C1E"))
+            .padding(12)
+            .background(Image(uiImage: photo).resizable().hidden())
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 100. Expect no result. A title on its own solid background.
+        Text("Old castle")
+            .font(.title)
+            .foregroundColor(Color(hex: "#1C1C1E"))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF"))
+            .padding(12)
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 101. Expect no result. A font from its name and size.
+        Text("The clock tower")
+            .font(.custom("Georgia", fixedSize: 18))
+            .foregroundColor(Color(hex: "#1C1C1E"))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF"))
+            .padding(12)
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 102. Expect no result. WCAG 1.4.3 doesn't apply to a button that nobody can use.
+        Button {
+        } label: {
+            Text("Buy a poster")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+                .padding(12)
+                .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        }
+        .disabled(true)
+        .srcLine()
+
+        // MARK: Checks by a person: large text with opacity, BB40016
+
+        // 103. Expect no result. The opacity of the background is 1.
+        Text("Three rooms are free")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(.white)
+            .padding(6)
+            .background(Color(hex: "#1C1C1E").opacity(1))
+            .srcLine()
+
+        // 104. Expect no result. The text isn't shown at all, so there is nothing to read.
+        Text("Updated an hour ago")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#3D3D3D"))
+            .padding(6)
+            .opacity(0)
+            .srcLine()
+
+        // 105. Expect no result. The layer is see-through, but the box around the text is solid.
+        Text("Shared with the team")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#1C1C1E"))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF"))
+            .padding(12)
+            .background(Color(hex: "#1C1C1E").opacity(0.3))
+            .srcLine()
+
+        // 106. Expect no result. Only the line is see-through. It isn't behind the text.
+        VStack(alignment: .leading, spacing: 0) {
+            Text("Snow is expected")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .padding(6)
+                .background(Color(hex: "#FFFFFF"))
+            Color(hex: "#1C1C1E")
+                .opacity(0.3)
+                .frame(width: 150, height: 2)
+        }
+        .srcLine()
+
+        // 107. Expect no result. The color has an opacity value, but it is 1.
+        Text("Free for students")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(white: 0.24, opacity: 1))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 108. Expect no result. Only the icon is see-through.
+        HStack {
+            Image(systemName: "star")
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .opacity(0.4)
+                .accessibilityHidden(true)
+            Text("Members only")
+                .font(.system(size: 14, weight: .heavy))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .background(Color(hex: "#FFFFFF"))
+        }
+        .srcLine()
+
+        // 109. Expect no result. Only the shadow around the box is see-through.
+        Text("Last chance")
+            .font(.system(size: 14))
+            .bold()
+            .foregroundColor(Color(hex: "#1C1C1E"))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF").shadow(color: .black.opacity(0.3), radius: 3))
+            .srcLine()
+
+        // 110. Expect no result. The opacity is 1, so nothing shows through.
+        Text("Good morning")
+            .font(.title)
+            .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 111. Expect no result. A font from its name and size.
+        Text("A letter for you")
+            .font(.custom("Georgia", fixedSize: 18))
+            .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 112. Expect no result. WCAG 1.4.3 doesn't apply to a button that nobody can use.
+        Button {
+        } label: {
+            Text("Continue to checkout")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+                .padding(12)
+                .background(Color(hex: "#1C1C1E"))
+        }
+        .opacity(0.4)
+        .disabled(true)
+        .srcLine()
+
+        // MARK: Checks by a person: the other components, BB40014 and BB40016
+
+        // 113. Expect no result. A text box with several lines.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Garden diary")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            TextEditor(text: .constant("Water the roses first"))
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .scrollContentBackground(.hidden)
+                .frame(width: 260, height: 44)
+                .accessibilityLabel("Garden diary")
+                .padding(0)
+                .background(Color(hex: "#FFFFFF"))
+                .padding(12)
+                .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 114. Expect no result. A text box with several lines.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Shopping list")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            TextEditor(text: .constant("Bread and green apples"))
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+                .scrollContentBackground(.hidden)
+                .frame(width: 260, height: 44)
+                .accessibilityLabel("Shopping list")
+                .padding(0)
+                .background(Color(hex: "#1C1C1E").opacity(1))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 115. Expect no result. The text that a person typed.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Display name")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            TextField("Display name", text: .constant("Quiet reader"))
+                .textContentType(.nickname)
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .padding(8)
+                .background(Color(hex: "#FFFFFF"))
+                .padding(12)
+                .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 116. Expect no result. The text that a person typed.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Family name")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            TextField("Family name", text: .constant("Garcia"))
+                .textContentType(.familyName)
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+                .padding(8)
+                .background(Color(hex: "#FFFFFF"))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 117. Expect no result. A placeholder is real text and is not exempt.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Town")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            TextField("Town", text: .constant(""), prompt: Text("Town or village").foregroundColor(Color(hex: "#1C1C1E")))
+                .textContentType(.addressCity)
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .padding(8)
+                .background(Color(hex: "#FFFFFF"))
+                .padding(12)
+                .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 118. Expect no result. A placeholder is real text and is not exempt.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Company")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            TextField("Company", text: .constant(""), prompt: Text("Your company name").foregroundColor(Color(hex: "#3D3D3D").opacity(1)))
+                .textContentType(.organizationName)
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .padding(8)
+                .background(Color(hex: "#FFFFFF"))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 119. Expect no result. The hint of a password field.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Password")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            SecureField("Password", text: .constant(""), prompt: Text("Enter your password").foregroundColor(Color(hex: "#1C1C1E")))
+                .textContentType(.password)
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .padding(8)
+                .background(Color(hex: "#FFFFFF"))
+                .padding(12)
+                .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 120. Expect no result. The hint of a password field.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Old password")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            SecureField("Old password", text: .constant(""), prompt: Text("Your old password").foregroundColor(Color(hex: "#3D3D3D").opacity(1)))
+                .textContentType(.password)
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .padding(8)
+                .background(Color(hex: "#FFFFFF"))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 121. Expect no result. The search text. `.searchable` has no setting for its color, so
+        // apps that change it build the field like this.
+        HStack {
+            Image(systemName: "magnifyingglass")
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .accessibilityHidden(true)
+            TextField("Search books", text: .constant("Winter tales"))
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .srcLine()
+        }
+        .padding(8)
+        .background(Color(hex: "#FFFFFF"))
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .border(.primary)
+
+        // 122. Expect no result. The search text. `.searchable` has no setting for its color, so
+        // apps that change it build the field like this.
+        HStack {
+            Image(systemName: "magnifyingglass")
+                .foregroundColor(.white)
+                .accessibilityHidden(true)
+            TextField("Search songs", text: .constant("Blue river"))
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+                .srcLine()
+        }
+        .padding(8)
+        .background(Color(hex: "#1C1C1E").opacity(1))
+        .border(.primary)
+
+        // 123. Expect no result. A sentence with a link.
+        Text("Read the [floor plan](https://example.com/floor-plan) before you visit.")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#1C1C1E"))
+            .tint(Color(hex: "#1C1C1E"))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF"))
+            .padding(12)
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 124. Expect no result. A sentence with a link.
+        Text("Check the [bus times](https://example.com/bus-times) before you leave.")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#3D3D3D"))
+            .tint(Color(hex: "#3D3D3D").opacity(1))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 125. Expect no result. A link on its own.
+        Link("View the gallery", destination: URL(string: "https://example.com/gallery")!)
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#1C1C1E"))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF"))
+            .padding(12)
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 126. Expect no result. A link on its own.
+        Link("Report a mistake", destination: URL(string: "https://example.com/mistake")!)
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 127. Expect no result. The last word has its own color.
+        Text("The next show starts \(Text("early").foregroundColor(Color(hex: "#3D3D3D")))")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#1C1C1E"))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF"))
+            .padding(12)
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 128. Expect no result. The last word has its own color.
+        Text("Your order is \(Text("complete").foregroundColor(Color(hex: "#3D3D3D").opacity(1)))")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#3D3D3D"))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 129. Expect no result. A button.
+        Button {
+        } label: {
+            Text("Start the quiz")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .padding(12)
+                .background(Color(hex: "#FFFFFF"))
+                .padding(12)
+                .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        }
+        .srcLine()
+
+        // 130. Expect no result. A button.
+        Button {
+        } label: {
+            Text("Ask me later")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+                .padding(12)
+                .background(Color(hex: "#1C1C1E").opacity(1))
+        }
+        .srcLine()
+
+        // 131. Expect no result. The button's own style draws the photo and the box in front of it.
+        Button("Book a table") {}
+            .buttonStyle(PhotoButtonStyle(photo: photo))
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#1C1C1E"))
+            .srcLine()
+
+        // 132. Expect no result. A button in a system style. The style draws the background.
+        Button("Send a gift card") {}
+            .buttonStyle(.borderedProminent)
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(.white)
+            .tint(Color(hex: "#1C1C1E").opacity(1))
+            .background(Color(hex: "#FFFFFF"))
+            .srcLine()
+
+        // 133. Expect no result. A button that opens a menu.
+        Menu {
+            Button("English") {}
+            Button("Spanish") {}
+        } label: {
+            Text("Choose a language")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .padding(6)
+                .background(Color(hex: "#FFFFFF"))
+                .padding(12)
+                .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        }
+        .srcLine()
+
+        // 134. Expect no result. A button that opens a menu.
+        Menu {
+            Button("Small") {}
+            Button("Medium") {}
+        } label: {
+            Text("Choose a size")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+                .padding(6)
+                .background(Color(hex: "#FFFFFF"))
+        }
+        .srcLine()
+
+        // 135. Expect no result. The rows of a picker wheel.
+        Picker("Hall", selection: .constant("Concert hall")) {
+            Text("Concert hall")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .tag("Concert hall")
+        }
+        .pickerStyle(.wheel)
+        .frame(height: 120)
+        .padding(0)
+        .background(Color(hex: "#FFFFFF"))
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 136. Expect no result. The rows of a picker wheel.
+        Picker("Entrance", selection: .constant("North gate")) {
+            Text("North gate")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+                .tag("North gate")
+        }
+        .pickerStyle(.wheel)
+        .frame(height: 120)
+        .padding(0)
+        .background(Color(hex: "#FFFFFF"))
+        .srcLine()
+
+        // 137. Expect no result. A row of a list.
+        // 138. Expect no result. The header above it.
+        List {
+            Section {
+                Text("Paris in spring")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(Color(hex: "#1C1C1E"))
+                    .listRowBackground(Color(hex: "#FFFFFF"))
+                    .srcLine()
+            } header: {
+                Text("City breaks")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(Color(hex: "#1C1C1E"))
+                    .padding(4)
+                    .background(Color(hex: "#FFFFFF"))
+                    .textCase(nil)
+                    .accessibilityAddTraits(.isHeader)
+                    .srcLine()
+            }
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .scrollDisabled(true)
+        .frame(height: 150)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+
+        // 139. Expect no result. A row of a list.
+        // 140. Expect no result. The header above it.
+        List {
+            Section {
+                Text("Kyoto in summer")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(.white)
+                    .listRowBackground(Color(hex: "#1C1C1E").opacity(1))
+                    .srcLine()
+            } header: {
+                Text("Train trips")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+                    .background(Color(hex: "#FFFFFF"))
+                    .textCase(nil)
+                    .accessibilityAddTraits(.isHeader)
+                    .srcLine()
+            }
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .scrollDisabled(true)
+        .frame(height: 120)
+        .background(Color(hex: "#FFFFFF"))
+
+        // 141. Expect no result. The label of a toggle.
+        Toggle(isOn: .constant(true)) {
+            Text("Concert alerts")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+        }
+        .padding(8)
+        .background(Color(hex: "#FFFFFF"))
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 142. Expect no result. The label of a toggle.
+        Toggle(isOn: .constant(true)) {
+            Text("Night mode")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+        }
+        .padding(8)
+        .background(Color(hex: "#FFFFFF"))
+        .srcLine()
+
+        // 143. Expect no result. The label of a stepper.
+        Stepper(value: .constant(2), in: 1...9) {
+            Text("Number of tickets")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.primary)
+        }
+        .padding(8)
+        .background(Color(.systemBackground))
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .accessibilityValue("2")
+        .srcLine()
+
+        // 144. Expect no result. The label of a stepper.
+        Stepper(value: .constant(2), in: 1...9) {
+            Text("Number of copies")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color.primary.opacity(1))
+        }
+        .padding(8)
+        .background(Color(.systemBackground))
+        .accessibilityValue("2")
+        .srcLine()
+
+        // 145. Expect no result. The label of a date picker. The date itself has no setting for its
+        // color.
+        DatePicker(selection: .constant(Date(timeIntervalSince1970: 0)), displayedComponents: .date) {
+            Text("Opening date")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.primary)
+        }
+        .padding(8)
+        .background(Color(.systemBackground))
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 146. Expect no result. The label of a date picker. The date itself has no setting for its
+        // color.
+        DatePicker(selection: .constant(Date(timeIntervalSince1970: 0)), displayedComponents: .date) {
+            Text("Closing date")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color.primary.opacity(1))
+        }
+        .padding(8)
+        .background(Color(.systemBackground))
+        .srcLine()
+
+        // 147. Expect no result. The label of a progress bar.
+        ProgressView(value: 0.4) {
+            Text("Loading the song")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+        }
+        .padding(8)
+        .background(Color(hex: "#FFFFFF"))
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 148. Expect no result. The label of a progress bar.
+        ProgressView(value: 0.4) {
+            Text("Saving the file")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+        }
+        .padding(8)
+        .background(Color(hex: "#FFFFFF"))
+        .srcLine()
+
+        // 149. Expect no result. Text with an icon beside it.
+        Label {
+            Text("Picnic area")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+        } icon: {
+            Image(systemName: "leaf")
+                .foregroundColor(Color(hex: "#1C1C1E"))
+        }
+        .padding(8)
+        .background(Color(hex: "#FFFFFF"))
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 150. Expect no result. Text with an icon beside it.
+        Label {
+            Text("Reading room")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+        } icon: {
+            Image(systemName: "book")
+                .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+        }
+        .padding(8)
+        .background(Color(hex: "#FFFFFF"))
+        .srcLine()
+
+        // 151. Expect no result. A link to another screen.
+        NavigationStack {
+            NavigationLink {
+                Text("Program for today")
+            } label: {
+                Text("See the full program")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(Color(hex: "#1C1C1E"))
+                    .padding(6)
+                    .background(Color(hex: "#FFFFFF"))
+                    .padding(12)
+                    .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            }
+            .srcLine()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(hex: "#FFFFFF"))
+        }
+        .frame(height: 100)
+
+        // 152. Expect no result. A link to another screen.
+        NavigationStack {
+            NavigationLink {
+                Text("Award details")
+            } label: {
+                Text("See all awards")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+                    .padding(6)
+                    .background(Color(hex: "#FFFFFF"))
+            }
+            .srcLine()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(hex: "#FFFFFF"))
+        }
+        .frame(height: 100)
+
+        // 153. Expect no result. The label of an expanding section.
+        DisclosureGroup {
+            Text("Comfortable shoes")
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+        } label: {
+            Text("What to wear")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.primary)
+        }
+        .padding(8)
+        .background(Color(.systemBackground))
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 154. Expect no result. The label of an expanding section.
+        DisclosureGroup {
+            Text("Behind the station")
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+        } label: {
+            Text("Where to park")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color.primary.opacity(1))
+        }
+        .padding(8)
+        .background(Color(.systemBackground))
+        .srcLine()
+
+        // 155. Expect no result. The title of a group box.
+        GroupBox {
+            Divider()
+        } label: {
+            Text("Your team")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+        }
+        .backgroundStyle(Color(hex: "#FFFFFF"))
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 156. Expect no result. The title of a group box.
+        GroupBox {
+            Divider()
+        } label: {
+            Text("Your studio")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+        }
+        .backgroundStyle(Color(hex: "#FFFFFF"))
+        .srcLine()
+
+        // 157. Expect no result. The label of a color picker. iOS names every color picker "Color".
+        // Combined with its label, this one has its own name.
+        ColorPicker(selection: $wallColor) {
+            Text("Wall color")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+        }
+        .padding(8)
+        .background(Color(hex: "#FFFFFF"))
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .srcLine()
+
+        // 158. Expect no result. The label of a color picker. iOS names every color picker "Color".
+        // Combined with its label, this one has its own name.
+        ColorPicker(selection: $doorColor) {
+            Text("Door color")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+        }
+        .padding(8)
+        .background(Color(hex: "#FFFFFF"))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .srcLine()
+
+        // 159. Expect no result. The label of a gauge.
+        Gauge(value: 0.4) {
+            Text("Battery level")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+        }
+        .gaugeStyle(.linearCapacity)
+        .padding(8)
+        .background(Color(hex: "#FFFFFF"))
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 160. Expect no result. The label of a gauge.
+        Gauge(value: 0.4) {
+            Text("Sound level")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+        }
+        .gaugeStyle(.linearCapacity)
+        .padding(8)
+        .background(Color(hex: "#FFFFFF"))
+        .srcLine()
+
+        // 161. Expect no result. The value beside a label. The label has its own solid background.
+        LabeledContent {
+            Text("Closes at nine")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+        } label: {
+            Text("Museum")
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+        }
+        .padding(8)
+        .background(Color(hex: "#FFFFFF"))
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 162. Expect no result. The value beside a label. The label has its own solid background.
+        LabeledContent {
+            Text("Two seats free")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D").opacity(1))
+        } label: {
+            Text("Theater")
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+        }
+        .padding(8)
+        .background(Color(hex: "#FFFFFF"))
+        .srcLine()
+
+        // 163. Expect no result. The message of an empty screen. Its title has its own solid
+        // background.
+        ContentUnavailableView {
+            Text("No photos yet")
+                .font(.system(size: 22, weight: .bold))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+        } description: {
+            Text("Your photos appear here")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+        }
+        .frame(height: 120)
+        .padding(0)
+        .background(Color(hex: "#FFFFFF"))
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 164. Expect no result. The message of an empty screen. Its title has its own solid
+        // background.
+        ContentUnavailableView {
+            Text("No songs yet")
+                .font(.system(size: 22, weight: .bold))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+        } description: {
+            Text("Your songs appear here")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+        }
+        .frame(height: 120)
+        .padding(0)
+        .background(Color(hex: "#1C1C1E").opacity(1))
+        .srcLine()
+    }
+}
+
 /// Draws a photo behind the title of a button, with a solid box in between.
 private struct PhotoButtonStyle: ButtonStyle {
     let photo: UIImage

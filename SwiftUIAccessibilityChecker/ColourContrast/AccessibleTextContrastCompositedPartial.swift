@@ -50,7 +50,7 @@ import SwiftUI
 ///
 /// Each of these rows passes in one place and fails in another. The photo shows dark trees in front
 /// of a light gray sky: white text is 14.1:1 on a tree and 1.5:1 on the sky. The rows with opacity
-/// pass in light mode, with 10:1 or more. In dark mode, the page behind them is black, and they
+/// pass in light mode, with 8:1 or more. In dark mode, the page behind them is black, and they
 /// fail.
 ///
 /// iOS 27 draws glass between a photo and the text of a tab bar. The text there is dark. It passes
@@ -66,7 +66,7 @@ import SwiftUI
 /// The rule lists of the XCTest library and the overlay number these two checks BB40510 and
 /// BB40511, and the ones for large text BB40514 and BB40516.
 ///
-/// Rows 33 and up repeat both cases for each component that shows text.
+/// Rows 33 to 92 repeat both cases for each component that shows text.
 ///
 /// Not here, because SwiftUI has no setting for the color: the text of `.searchable`, of a
 /// segmented picker, of the tabs that aren't selected, of a date, and of an alert.
@@ -154,6 +154,96 @@ import SwiftUI
 ///   90. Labeled value 17pt, see-through text        expect BB40011
 ///   91. Empty state 17pt over a photo               expect BB40010
 ///   92. Empty state 17pt, see-through background    expect BB40011
+///
+/// CHECKS BY A PERSON, LARGE TEXT: BB40014 and BB40016, rows 29 to 32 and 93 to 164.
+///
+/// Large text is at least 18pt, or at least 14pt and bold. It needs 3:1 instead of 4.5:1. BB40014
+/// (large text over an image) and BB40016 (large text with opacity) ask a person to check it, for
+/// the same reasons as BB40010 and BB40011, which must not report these rows.
+///
+/// The colors are the same as in rows 11 to 92. Each of these rows passes in one place and fails in
+/// another, with the lower limit too: white text is 14.1:1 on a tree and 1.5:1 on the sky, and text
+/// with opacity is 8:1 or more in light mode and less than 3:1 in dark mode.
+///
+/// Rows 93 to 112 show other ways to write large text. Rows 113 to 164 repeat both cases for each
+/// component that shows text. The tab bar, the picker menu, and the navigation bar aren't there:
+/// SwiftUI has no setting for the text size of a tab, iOS always shows the value of a picker menu
+/// at 17pt, and SwiftUI moves the buttons of every bar to the one at the top of this screen, where
+/// rows 61 to 64 fill the space.
+///
+/// Rows for BB40014 and BB40016 (72, and rows 29 to 32 above):
+///   93. Photo with a light tint 18pt                expect BB40014
+///   94. Text in an overlay of a photo 18pt          expect BB40014
+///   95. Photo behind a whole card 18pt              expect BB40014
+///   96. Gradient 18pt                               expect BB40014
+///   97. Photo pattern 18pt                          expect BB40014
+///   98. Text over a photo 14pt heavy                expect BB40014
+///   99. Text over a photo, bold modifier 14pt       expect BB40014
+///   100. Title style over a photo 28pt               expect BB40014
+///   101. Custom font over a photo 18pt               expect BB40014
+///   102. Photo chosen by the app 18pt                expect BB40014
+///   103. See-through background 18pt                 expect BB40016
+///   104. Faded text 18pt                             expect BB40016
+///   105. Faded group 18pt                            expect BB40016
+///   106. Two see-through layers 18pt                 expect BB40016
+///   107. Color with its own opacity 18pt             expect BB40016
+///   108. See-through text 14pt heavy                 expect BB40016
+///   109. See-through text, bold modifier 14pt        expect BB40016
+///   110. See-through title style 28pt                expect BB40016
+///   111. See-through custom font 18pt                expect BB40016
+///   112. Opacity chosen by the app 18pt              expect BB40016
+///   113. Text box 18pt over a photo                  expect BB40014
+///   114. Text box 18pt, see-through background       expect BB40016
+///   115. Text field 18pt over a photo                expect BB40014
+///   116. Text field 18pt, see-through text           expect BB40016
+///   117. Placeholder 18pt over a photo               expect BB40014
+///   118. Placeholder 18pt, see-through text          expect BB40016
+///   119. Password hint 18pt over a photo             expect BB40014
+///   120. Password hint 18pt, see-through text        expect BB40016
+///   121. Search text 18pt over a photo               expect BB40014
+///   122. Search text 18pt, see-through background    expect BB40016
+///   123. Link in text 18pt over a photo              expect BB40014
+///   124. Link in text 18pt, see-through text         expect BB40016
+///   125. Link 18pt over a photo                      expect BB40014
+///   126. Link 18pt, see-through text                 expect BB40016
+///   127. Colored word 18pt over a photo              expect BB40014
+///   128. Colored word 18pt, see-through text         expect BB40016
+///   129. Button 18pt over a photo                    expect BB40014
+///   130. Button 18pt, see-through background         expect BB40016
+///   131. Filled button 18pt over a photo             expect BB40014
+///   132. Filled button 18pt, see-through background  expect BB40016
+///   133. Menu button 18pt over a photo               expect BB40014
+///   134. Menu button 18pt, see-through text          expect BB40016
+///   135. Picker wheel 18pt over a photo              expect BB40014
+///   136. Picker wheel 18pt, see-through text         expect BB40016
+///   137. List row 18pt over a photo                  expect BB40014
+///   138. List header 18pt over a photo               expect BB40014
+///   139. List row 18pt, see-through background       expect BB40016
+///   140. List header 18pt, see-through text          expect BB40016
+///   141. Toggle label 18pt over a photo              expect BB40014
+///   142. Toggle label 18pt, see-through text         expect BB40016
+///   143. Stepper label 18pt over a photo             expect BB40014
+///   144. Stepper label 18pt, see-through text        expect BB40016
+///   145. Date label 18pt over a photo                expect BB40014
+///   146. Date label 18pt, see-through text           expect BB40016
+///   147. Progress label 18pt over a photo            expect BB40014
+///   148. Progress label 18pt, see-through text       expect BB40016
+///   149. Icon label 18pt over a photo                expect BB40014
+///   150. Icon label 18pt, see-through text           expect BB40016
+///   151. Navigation link 18pt over a photo           expect BB40014
+///   152. Navigation link 18pt, see-through text      expect BB40016
+///   153. Expanding section 18pt over a photo         expect BB40014
+///   154. Expanding section 18pt, see-through text    expect BB40016
+///   155. Group box title 18pt over a photo           expect BB40014
+///   156. Group box title 18pt, see-through text      expect BB40016
+///   157. Color picker label 18pt over a photo        expect BB40014
+///   158. Color picker label 18pt, see-through text   expect BB40016
+///   159. Gauge label 18pt over a photo               expect BB40014
+///   160. Gauge label 18pt, see-through text          expect BB40016
+///   161. Labeled value 18pt over a photo             expect BB40014
+///   162. Labeled value 18pt, see-through text        expect BB40016
+///   163. Empty state 18pt over a photo               expect BB40014
+///   164. Empty state 18pt, see-through background    expect BB40016
 struct AccessibleTextContrastCompositedPartial: View {
 
     /// Dark trees in front of a light gray sky.
@@ -1298,6 +1388,8 @@ struct AccessibleTextContrastCompositedPartial: View {
                     .background(Color(hex: "#FFD60A").opacity(0.3))
                     .background(Color(.systemBackground))
                     .srcLine()
+
+                    LargeTextRows(photo: photo)
                 }
                 .padding()
             }
@@ -1305,6 +1397,875 @@ struct AccessibleTextContrastCompositedPartial: View {
         }
     }
 }
+
+/// Rows 93 to 164: large text, BB40014 and BB40016.
+private struct LargeTextRows: View {
+    let photo: UIImage
+    /// The app learns this while it runs.
+    @State private var daysLate = 2
+    @State private var wallColor = Color.blue
+    @State private var doorColor = Color.red
+
+    var body: some View {
+        // MARK: Checks by a person: large text over an image, BB40014
+
+        // 93. Expect BB40014. A layer over the photo makes it darker, but not enough.
+        Text("A quiet village")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(.white)
+            .padding(12)
+            .background(Color.black.opacity(0.2))
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 94. Expect BB40014. The text is an overlay of the photo itself.
+        Image(uiImage: photo)
+            .accessibilityHidden(true)
+            .overlay {
+                Text("The stone bridge")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(.white)
+            }
+            .srcLine()
+
+        // 95. Expect BB40014. The photo belongs to the card, not to the text.
+        ZStack {
+            Image(uiImage: photo)
+                .accessibilityHidden(true)
+            VStack {
+                Text("Evening in the park")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(.white)
+            }
+            .padding(12)
+        }
+        .srcLine()
+
+        // 96. Expect BB40014. A gradient is like a photo: the color behind the letters changes.
+        Text("Lights of the city")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(.white)
+            .padding(12)
+            .background(
+                LinearGradient(
+                    colors: [Color(hex: "#5B2C83"), Color(hex: "#F5A9C8")],
+                    startPoint: .leading,
+                    endPoint: .trailing
+                )
+            )
+            .srcLine()
+
+        // 97. Expect BB40014. The photo fills the background as a pattern.
+        Text("Leaves on the path")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(.white)
+            .padding(12)
+            .background(ImagePaint(image: Image(uiImage: photo)))
+            .srcLine()
+
+        // 98. Expect BB40014. Heavy is bolder than bold, so 14pt is large text.
+        Text("Staff favorites")
+            .font(.system(size: 14, weight: .heavy))
+            .foregroundColor(.white)
+            .padding(12)
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 99. Expect BB40014. The other way to ask for bold text.
+        Text("Only this month")
+            .font(.system(size: 14))
+            .bold()
+            .foregroundColor(.white)
+            .padding(12)
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 100. Expect BB40014. The title style is large text at every text size.
+        Text("Old castle")
+            .font(.title)
+            .foregroundColor(.white)
+            .padding(12)
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 101. Expect BB40014. A font from its name and size.
+        Text("The clock tower")
+            .font(.custom("Georgia", fixedSize: 18))
+            .foregroundColor(.white)
+            .padding(12)
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 102. Expect BB40014. The app decides while it runs whether to show the photo.
+        Text("The show is sold out")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(.white)
+            .padding(12)
+            .background {
+                if daysLate > 0 {
+                    Image(uiImage: photo).resizable().accessibilityHidden(true)
+                }
+            }
+            .srcLine()
+
+        // MARK: Checks by a person: large text with opacity, BB40016
+
+        // 103. Expect BB40016. The page shows through the background of the text.
+        Text("Three rooms are free")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#1C1C1E"))
+            .padding(6)
+            .background(Color(hex: "#FFD60A").opacity(0.3))
+            .background(Color(.systemBackground))
+            .srcLine()
+
+        // 104. Expect BB40016. The opacity belongs to the text view, not to its color.
+        Text("Updated an hour ago")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#000000"))
+            .padding(6)
+            .opacity(0.75)
+            .background(Color(.systemBackground))
+            .srcLine()
+
+        // 105. Expect BB40016. The opacity belongs to the stack around the text.
+        VStack {
+            Text("Shared with the team")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#000000"))
+        }
+        .padding(6)
+        .opacity(0.75)
+        .background(Color(.systemBackground))
+        .srcLine()
+
+        // 106. Expect BB40016. The page shows through both layers.
+        Text("Snow is expected")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#1C1C1E"))
+            .padding(6)
+            .background(Color(hex: "#FFD60A").opacity(0.2))
+            .padding(6)
+            .background(Color(hex: "#FFFFFF").opacity(0.1))
+            .background(Color(.systemBackground))
+            .srcLine()
+
+        // 107. Expect BB40016. The opacity is a part of the color.
+        Text("Free for students")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(white: 0, opacity: 0.75))
+            .padding(6)
+            .background(Color(.systemBackground))
+            .srcLine()
+
+        // 108. Expect BB40016. Heavy is bolder than bold, so 14pt is large text.
+        Text("Members only")
+            .font(.system(size: 14, weight: .heavy))
+            .foregroundColor(Color(hex: "#000000").opacity(0.75))
+            .padding(6)
+            .background(Color(.systemBackground))
+            .srcLine()
+
+        // 109. Expect BB40016. The other way to ask for bold text.
+        Text("Last chance")
+            .font(.system(size: 14))
+            .bold()
+            .foregroundColor(Color(hex: "#000000").opacity(0.75))
+            .padding(6)
+            .background(Color(.systemBackground))
+            .srcLine()
+
+        // 110. Expect BB40016. The title style is large text at every text size.
+        Text("Good morning")
+            .font(.title)
+            .foregroundColor(Color(hex: "#000000").opacity(0.75))
+            .padding(6)
+            .background(Color(.systemBackground))
+            .srcLine()
+
+        // 111. Expect BB40016. A font from its name and size.
+        Text("A letter for you")
+            .font(.custom("Georgia", fixedSize: 18))
+            .foregroundColor(Color(hex: "#000000").opacity(0.75))
+            .padding(6)
+            .background(Color(.systemBackground))
+            .srcLine()
+
+        // 112. Expect BB40016. The app decides while it runs how see-through the text is.
+        Text("Your trial has ended")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#000000"))
+            .padding(6)
+            .opacity(daysLate > 0 ? 0.75 : 1)
+            .background(Color(.systemBackground))
+            .srcLine()
+
+        // MARK: Checks by a person: the other components, BB40014 and BB40016
+
+        // 113. Expect BB40014. A text box with several lines.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Garden diary")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            TextEditor(text: .constant("Water the roses first"))
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+                .scrollContentBackground(.hidden)
+                .frame(width: 260, height: 44)
+                .accessibilityLabel("Garden diary")
+                .padding(12)
+                .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 114. Expect BB40016. A text box with several lines.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Shopping list")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            TextEditor(text: .constant("Bread and green apples"))
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .scrollContentBackground(.hidden)
+                .frame(width: 260, height: 44)
+                .accessibilityLabel("Shopping list")
+                .padding(0)
+                .background(Color(hex: "#FFD60A").opacity(0.3))
+                .background(Color(.systemBackground))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 115. Expect BB40014. The text that a person typed.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Display name")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            TextField("Display name", text: .constant("Quiet reader"))
+                .textContentType(.nickname)
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+                .padding(12)
+                .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 116. Expect BB40016. The text that a person typed.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Family name")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            TextField("Family name", text: .constant("Garcia"))
+                .textContentType(.familyName)
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#000000").opacity(0.75))
+                .padding(8)
+                .background(Color(.systemBackground))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 117. Expect BB40014. A placeholder is real text and is not exempt.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Town")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            TextField("Town", text: .constant(""), prompt: Text("Town or village").foregroundColor(.white))
+                .textContentType(.addressCity)
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .padding(12)
+                .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 118. Expect BB40016. A placeholder is real text and is not exempt.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Company")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            TextField("Company", text: .constant(""), prompt: Text("Your company name").foregroundColor(Color(hex: "#000000").opacity(0.75)))
+                .textContentType(.organizationName)
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .padding(8)
+                .background(Color(.systemBackground))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 119. Expect BB40014. The hint of a password field.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Password")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            SecureField("Password", text: .constant(""), prompt: Text("Enter your password").foregroundColor(.white))
+                .textContentType(.password)
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .padding(12)
+                .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 120. Expect BB40016. The hint of a password field.
+        VStack(alignment: .leading, spacing: 4) {
+            Text("Old password")
+                .font(.system(size: 13, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+            SecureField("Old password", text: .constant(""), prompt: Text("Your old password").foregroundColor(Color(hex: "#000000").opacity(0.75)))
+                .textContentType(.password)
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .padding(8)
+                .background(Color(.systemBackground))
+                .border(.primary)
+                .srcLine()
+        }
+
+        // 121. Expect BB40014. The search text. `.searchable` has no setting for its color, so apps
+        // that change it build the field like this.
+        HStack {
+            Image(systemName: "magnifyingglass")
+                .foregroundColor(.white)
+                .accessibilityHidden(true)
+            TextField("Search books", text: .constant("Winter tales"))
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+                .srcLine()
+        }
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .border(.primary)
+
+        // 122. Expect BB40016. The search text. `.searchable` has no setting for its color, so apps
+        // that change it build the field like this.
+        HStack {
+            Image(systemName: "magnifyingglass")
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .accessibilityHidden(true)
+            TextField("Search songs", text: .constant("Blue river"))
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .srcLine()
+        }
+        .padding(8)
+        .background(Color(hex: "#FFD60A").opacity(0.3))
+        .background(Color(.systemBackground))
+        .border(.primary)
+
+        // 123. Expect BB40014. The whole sentence and its link are in front of the photo.
+        Text("Read the [floor plan](https://example.com/floor-plan) before you visit.")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(.white)
+            .tint(.white)
+            .padding(12)
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 124. Expect BB40016. Only the link is see-through. The rest of the sentence isn't.
+        Text("Check the [bus times](https://example.com/bus-times) before you leave.")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(.primary)
+            .tint(Color(hex: "#000000").opacity(0.75))
+            .padding(6)
+            .background(Color(.systemBackground))
+            .srcLine()
+
+        // 125. Expect BB40014. A link on its own.
+        Link("View the gallery", destination: URL(string: "https://example.com/gallery")!)
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(.white)
+            .padding(12)
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 126. Expect BB40016. A link on its own.
+        Link("Report a mistake", destination: URL(string: "https://example.com/mistake")!)
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#000000").opacity(0.75))
+            .padding(6)
+            .background(Color(.systemBackground))
+            .srcLine()
+
+        // 127. Expect BB40014. Only the last word is white.
+        Text("The next show starts \(Text("early").foregroundColor(.white))")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#1C1C1E"))
+            .padding(12)
+            .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            .srcLine()
+
+        // 128. Expect BB40016. Only the last word is see-through.
+        Text("Your order is \(Text("complete").foregroundColor(Color(hex: "#000000").opacity(0.75)))")
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(.primary)
+            .padding(6)
+            .background(Color(.systemBackground))
+            .srcLine()
+
+        // 129. Expect BB40014. A button.
+        Button {
+        } label: {
+            Text("Start the quiz")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+                .padding(12)
+                .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        }
+        .srcLine()
+
+        // 130. Expect BB40016. A button.
+        Button {
+        } label: {
+            Text("Ask me later")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+                .padding(12)
+                .background(Color(hex: "#FFD60A").opacity(0.3))
+                .background(Color(.systemBackground))
+        }
+        .srcLine()
+
+        // 131. Expect BB40014. The button's own style draws the photo.
+        Button("Book a table") {}
+            .buttonStyle(PhotoButtonStyle(photo: photo))
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(.white)
+            .srcLine()
+
+        // 132. Expect BB40016. A button in a system style. The style draws the background.
+        Button("Send a gift card") {}
+            .buttonStyle(.borderedProminent)
+            .font(.system(size: 18, weight: .regular))
+            .foregroundColor(Color(hex: "#1C1C1E"))
+            .tint(Color(hex: "#FFD60A").opacity(0.3))
+            .background(Color(.systemBackground))
+            .srcLine()
+
+        // 133. Expect BB40014. A button that opens a menu.
+        Menu {
+            Button("English") {}
+            Button("Spanish") {}
+        } label: {
+            Text("Choose a language")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+                .padding(12)
+                .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        }
+        .srcLine()
+
+        // 134. Expect BB40016. A button that opens a menu.
+        Menu {
+            Button("Small") {}
+            Button("Medium") {}
+        } label: {
+            Text("Choose a size")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#000000").opacity(0.75))
+                .padding(6)
+                .background(Color(.systemBackground))
+        }
+        .srcLine()
+
+        // 135. Expect BB40014. The rows of a picker wheel.
+        Picker("Hall", selection: .constant("Concert hall")) {
+            Text("Concert hall")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+                .tag("Concert hall")
+        }
+        .pickerStyle(.wheel)
+        .frame(height: 120)
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 136. Expect BB40016. The rows of a picker wheel.
+        Picker("Entrance", selection: .constant("North gate")) {
+            Text("North gate")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#000000").opacity(0.75))
+                .tag("North gate")
+        }
+        .pickerStyle(.wheel)
+        .frame(height: 120)
+        .padding(0)
+        .background(Color(.systemBackground))
+        .srcLine()
+
+        // 137. Expect BB40014. A row of a list.
+        // 138. Expect BB40014. The header above it.
+        List {
+            Section {
+                Text("Paris in spring")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(.white)
+                    .listRowBackground(Image(uiImage: photo).resizable().accessibilityHidden(true))
+                    .srcLine()
+            } header: {
+                Text("City breaks")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(.white)
+                    .padding(12)
+                    .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+                    .textCase(nil)
+                    .accessibilityAddTraits(.isHeader)
+                    .srcLine()
+            }
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .scrollDisabled(true)
+        .frame(height: 150)
+        .background(Color(.systemBackground))
+
+        // 139. Expect BB40016. A row of a list.
+        // 140. Expect BB40016. The header above it.
+        List {
+            Section {
+                Text("Kyoto in summer")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(Color(hex: "#1C1C1E"))
+                    .listRowBackground(Color(hex: "#FFD60A").opacity(0.3))
+                    .srcLine()
+            } header: {
+                Text("Train trips")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(Color(hex: "#000000").opacity(0.75))
+                    .background(Color(.systemBackground))
+                    .textCase(nil)
+                    .accessibilityAddTraits(.isHeader)
+                    .srcLine()
+            }
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .scrollDisabled(true)
+        .frame(height: 120)
+        .background(Color(.systemBackground))
+
+        // 141. Expect BB40014. The label of a toggle.
+        Toggle(isOn: .constant(true)) {
+            Text("Concert alerts")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+        }
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 142. Expect BB40016. The label of a toggle.
+        Toggle(isOn: .constant(true)) {
+            Text("Night mode")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#000000").opacity(0.75))
+        }
+        .padding(8)
+        .background(Color(.systemBackground))
+        .srcLine()
+
+        // 143. Expect BB40014. The label of a stepper.
+        Stepper(value: .constant(2), in: 1...9) {
+            Text("Number of tickets")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+        }
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .accessibilityValue("2")
+        .srcLine()
+
+        // 144. Expect BB40016. The label of a stepper.
+        Stepper(value: .constant(2), in: 1...9) {
+            Text("Number of copies")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#000000").opacity(0.75))
+        }
+        .padding(8)
+        .background(Color(.systemBackground))
+        .accessibilityValue("2")
+        .srcLine()
+
+        // 145. Expect BB40014. The label of a date picker. The date itself has no setting for its
+        // color.
+        DatePicker(selection: .constant(Date(timeIntervalSince1970: 0)), displayedComponents: .date) {
+            Text("Opening date")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+        }
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 146. Expect BB40016. The label of a date picker. The date itself has no setting for its
+        // color.
+        DatePicker(selection: .constant(Date(timeIntervalSince1970: 0)), displayedComponents: .date) {
+            Text("Closing date")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#000000").opacity(0.75))
+        }
+        .padding(8)
+        .background(Color(.systemBackground))
+        .srcLine()
+
+        // 147. Expect BB40014. The label of a progress bar.
+        ProgressView(value: 0.4) {
+            Text("Loading the song")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+        }
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 148. Expect BB40016. The label of a progress bar.
+        ProgressView(value: 0.4) {
+            Text("Saving the file")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#000000").opacity(0.75))
+        }
+        .padding(8)
+        .background(Color(.systemBackground))
+        .srcLine()
+
+        // 149. Expect BB40014. Text with an icon beside it.
+        Label {
+            Text("Picnic area")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+        } icon: {
+            Image(systemName: "leaf")
+                .foregroundColor(.white)
+        }
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 150. Expect BB40016. Text with an icon beside it.
+        Label {
+            Text("Reading room")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#000000").opacity(0.75))
+        } icon: {
+            Image(systemName: "book")
+                .foregroundColor(Color(hex: "#000000").opacity(0.75))
+        }
+        .padding(8)
+        .background(Color(.systemBackground))
+        .srcLine()
+
+        // 151. Expect BB40014. A link to another screen.
+        NavigationStack {
+            NavigationLink {
+                Text("Program for today")
+            } label: {
+                Text("See the full program")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(.white)
+                    .padding(12)
+                    .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+            }
+            .srcLine()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(.systemBackground))
+        }
+        .frame(height: 100)
+
+        // 152. Expect BB40016. A link to another screen.
+        NavigationStack {
+            NavigationLink {
+                Text("Award details")
+            } label: {
+                Text("See all awards")
+                    .font(.system(size: 18, weight: .regular))
+                    .foregroundColor(Color(hex: "#000000").opacity(0.75))
+                    .padding(6)
+                    .background(Color(.systemBackground))
+            }
+            .srcLine()
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(.systemBackground))
+        }
+        .frame(height: 100)
+
+        // 153. Expect BB40014. The label of an expanding section.
+        DisclosureGroup {
+            Text("Comfortable shoes")
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+        } label: {
+            Text("What to wear")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+        }
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 154. Expect BB40016. The label of an expanding section.
+        DisclosureGroup {
+            Text("Behind the station")
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+        } label: {
+            Text("Where to park")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#000000").opacity(0.75))
+        }
+        .padding(8)
+        .background(Color(.systemBackground))
+        .srcLine()
+
+        // 155. Expect BB40014. The title of a group box.
+        GroupBox {
+            Divider()
+        } label: {
+            Text("Your team")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+        }
+        .backgroundStyle(ImagePaint(image: Image(uiImage: photo)))
+        .srcLine()
+
+        // 156. Expect BB40016. The title of a group box.
+        GroupBox {
+            Divider()
+        } label: {
+            Text("Your studio")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#000000").opacity(0.75))
+        }
+        .backgroundStyle(.clear)
+        .background(Color(.systemBackground))
+        .srcLine()
+
+        // 157. Expect BB40014. The label of a color picker. iOS names every color picker "Color".
+        // Combined with its label, this one has its own name.
+        ColorPicker(selection: $wallColor) {
+            Text("Wall color")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+        }
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .srcLine()
+
+        // 158. Expect BB40016. The label of a color picker. iOS names every color picker "Color".
+        // Combined with its label, this one has its own name.
+        ColorPicker(selection: $doorColor) {
+            Text("Door color")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#000000").opacity(0.75))
+        }
+        .padding(8)
+        .background(Color(.systemBackground))
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+        .srcLine()
+
+        // 159. Expect BB40014. The label of a gauge.
+        Gauge(value: 0.4) {
+            Text("Battery level")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+        }
+        .gaugeStyle(.linearCapacity)
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 160. Expect BB40016. The label of a gauge.
+        Gauge(value: 0.4) {
+            Text("Sound level")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#000000").opacity(0.75))
+        }
+        .gaugeStyle(.linearCapacity)
+        .padding(8)
+        .background(Color(.systemBackground))
+        .srcLine()
+
+        // 161. Expect BB40014. The value beside a label. The label has its own solid background.
+        LabeledContent {
+            Text("Closes at nine")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+        } label: {
+            Text("Museum")
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+        }
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 162. Expect BB40016. The value beside a label. The label has its own solid background.
+        LabeledContent {
+            Text("Two seats free")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#000000").opacity(0.75))
+        } label: {
+            Text("Theater")
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+        }
+        .padding(8)
+        .background(Color(.systemBackground))
+        .srcLine()
+
+        // 163. Expect BB40014. The message of an empty screen. Its title has its own solid
+        // background.
+        ContentUnavailableView {
+            Text("No photos yet")
+                .font(.system(size: 22, weight: .bold))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+        } description: {
+            Text("Your photos appear here")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(.white)
+        }
+        .frame(height: 120)
+        .padding(12)
+        .background(Image(uiImage: photo).resizable().accessibilityHidden(true))
+        .srcLine()
+
+        // 164. Expect BB40016. The message of an empty screen. Its title has its own solid
+        // background.
+        ContentUnavailableView {
+            Text("No songs yet")
+                .font(.system(size: 22, weight: .bold))
+                .foregroundColor(Color(hex: "#3D3D3D"))
+                .background(Color(hex: "#FFFFFF"))
+        } description: {
+            Text("Your songs appear here")
+                .font(.system(size: 18, weight: .regular))
+                .foregroundColor(Color(hex: "#1C1C1E"))
+        }
+        .frame(height: 120)
+        .padding(0)
+        .background(Color(hex: "#FFD60A").opacity(0.3))
+        .background(Color(.systemBackground))
+        .srcLine()
+    }
+}
+
 /// Draws a photo behind the title of a button.
 private struct PhotoButtonStyle: ButtonStyle {
     let photo: UIImage
